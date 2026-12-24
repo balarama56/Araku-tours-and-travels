@@ -62,6 +62,11 @@ async function saveEnquiry(values: Record<string, string>) {
   const received = new Date().toISOString();
   const emailStatus = await notifyTeam(values, received);
   if (emailStatus !== "accepted") console.warn("Enquiry email: " + emailStatus);
+  // Workers have no durable local file storage. Never acknowledge an unsaved enquiry.
+  if (process.env.CF_ENQUIRY_RUNTIME === "worker") {
+    const saved = emailStatus === "accepted";
+    return Response.json({saved}, {status: saved ? 200 : 503});
+  }
   try {
     await mkdir("private", { recursive: true });
     await appendFile(

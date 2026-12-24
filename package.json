@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "build:cloudflare": "node cloudflare-build.mjs",
     "start": "next start"
   },
   "dependencies": {

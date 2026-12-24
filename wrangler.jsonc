@@ -1,0 +1,14 @@
+{
+  "name": "araku-tours-and-travels",
+  "main": "cloudflare-worker.ts",
+  "compatibility_date": "2026-01-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": { "CF_ENQUIRY_RUNTIME": "worker" },
+  "assets": {
+    "directory": ".next/cloudflare",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/enquire"]
+  }
+}
