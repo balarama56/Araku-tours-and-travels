@@ -1,0 +1,10 @@
+node_modules/
+.next/
+private/
+.env*
+*.tsbuildinfo
+sources/
+*.html
+hero.png
+next-env.d.ts
+tests/*.png

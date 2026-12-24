@@ -1,0 +1,316 @@
+body:has(.trip-detail) header {
+  background: #0c2927;
+  height: 74px;
+}
+body:has(.trip-detail) > .wa {
+  display: none;
+}
+body:has(.trip-detail) {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+html:has(.trip-detail) {
+  scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+.trip-detail {
+  width: min(90%, 1120px);
+  margin: auto;
+  padding: 96px 0 40px;
+}
+.detail-path {
+  font-size: 12px;
+  color: #596f66;
+  margin-bottom: 18px;
+}
+.detail-path a:hover,
+.detail-all:hover,
+.detail-places a:hover {
+  text-decoration: underline;
+}
+.detail-top,
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(24px, 4vw, 58px);
+}
+.detail-copy {
+  padding: 8px 0;
+  align-self: center;
+}
+.detail-meta,
+.detail-meta span,
+.detail-photo span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.detail-meta {
+  font-size: 12px;
+  font-weight: 650;
+  color: #835619;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.detail-meta span {
+  color: #284d41;
+  border-left: 1px solid #24433840;
+  padding-left: 14px;
+  font-weight: 550;
+}
+.detail-top h1 {
+  font-size: clamp(30px, 3.15vw, 44px);
+  margin: 13px 0;
+  text-wrap: balance;
+}
+.detail-copy p,
+.detail-grid p,
+.detail-grid li {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #425b52;
+  margin: 0;
+}
+.detail-price {
+  font-size: 14px;
+  margin-top: 14px;
+}
+.detail-price strong {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+.detail-copy .tour-services {
+  max-width: 360px;
+  margin: 17px 0 20px;
+}
+.detail-copy .tour-services li {
+  font-size: 12px;
+}
+.detail-copy .actions {
+  font-size: 13px;
+  font-weight: 650;
+  gap: 18px;
+}
+.detail-copy .pill {
+  min-height: 44px;
+  padding: 0 19px;
+  font-size: 14px;
+  gap: 8px;
+}
+.detail-photo {
+  position: relative;
+  border-radius: 19px;
+  overflow: hidden;
+  min-height: 305px;
+  background: #173c32;
+}
+.detail-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-photo span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, #041e1de6);
+  color: white;
+  padding: 50px 20px 18px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.detail-photo svg {
+  flex-shrink: 0;
+  color: #ffd38c;
+}
+.detail-grid {
+  margin-top: 32px;
+  padding: 28px 0;
+  border-block: 1px solid #163d3224;
+  align-items: start;
+}
+.detail-grid h2 {
+  font-size: 23px;
+  margin: 0 0 16px;
+}
+.detail-grid ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.detail-grid li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+.detail-grid li strong {
+  font-size: 12px;
+  color: #76501f;
+  background: #f5e9d5;
+  border-radius: 8px;
+  padding: 5px 0;
+  text-align: center;
+  align-self: start;
+}
+.detail-grid section + section {
+  padding: 20px 22px;
+  border: 1px solid #163d3217;
+  background: #fffdf8;
+  border-radius: 16px;
+}
+.detail-grid small {
+  display: block;
+  color: #576c63;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.detail-places {
+  display: flex;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.trip-detail #packages {
+  padding: 30px 0 0;
+  scroll-margin-top: 74px;
+}
+.trip-detail #packages h2 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+.trip-detail .tour-note {
+  font-size: 14px;
+}
+.trip-detail .tours {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.detail-all {
+  display: block;
+  width: fit-content;
+  margin: 22px auto 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.detail-book {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  background: #fffefafc;
+  box-shadow: 0 -5px 24px #0c292715;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px max(5vw, (100vw - 1120px)/2)
+    calc(10px + env(safe-area-inset-bottom));
+  gap: 12px;
+  border-top: 1px solid #18382d20;
+}
+.detail-book div {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+.detail-book span {
+  font-size: 13px;
+  color: #53695f;
+}
+.detail-book .tour-chat {
+  flex: none;
+  padding: 0 22px;
+  background: #117449;
+  color: white;
+  min-height: 46px;
+  font-size: 14px;
+}
+.detail-book .tour-chat:hover {
+  background: #0c5032;
+}
+@media (max-width: 940px) {
+  .trip-detail .tours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .trip-detail {
+    padding-top: 90px;
+  }
+  .detail-path {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 12px;
+  }
+  .detail-top,
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .detail-photo {
+    grid-row: 1;
+    min-height: clamp(155px, 45vw, 240px);
+  }
+  .detail-photo span {
+    font-size: 12px;
+    padding: 32px 13px 12px;
+  }
+  .detail-copy {
+    padding: 0;
+  }
+  .detail-copy .actions {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .detail-copy .pill {
+    font-size: 13px;
+    padding-inline: 13px;
+  }
+  .detail-copy .tour-services {
+    max-width: none;
+  }
+  .detail-grid {
+    margin-top: 23px;
+    padding: 22px 0;
+  }
+  .detail-grid li,
+  .detail-copy p,
+  .detail-grid p {
+    font-size: 14px;
+  }
+  .detail-grid section + section {
+    padding: 17px;
+  }
+  .detail-top h1 {
+    font-size: clamp(26px, 7.3vw, 34px);
+    margin: 10px 0;
+  }
+  .detail-book strong {
+    display: none;
+  }
+  .detail-book .tour-chat {
+    font-size: 13px;
+    padding-inline: 13px;
+  }
+  .detail-book span {
+    font-weight: 650;
+    font-size: 13px;
+    color: #123d32;
+  }
+}
+@media (max-width: 625px) {
+  .trip-detail .tours {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 360px) {
+  .detail-book div {
+    display: none;
+  }
+  .detail-book .tour-chat {
+    flex: 1;
+  }
+}

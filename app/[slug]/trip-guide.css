@@ -1,0 +1,123 @@
+@media (scripting:none) {
+  body:has(.trip-guide) header {background:var(--ink);height:68px}
+}
+.trip-links {
+  display: flex;
+  justify-content: center;
+  gap: clamp(15px, 4vw, 56px);
+  padding: 19px 0;
+  border-bottom: 1px solid #15362d24;
+  font-size: 14px;
+  font-weight: 600;
+}
+.trip-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+}
+.trip-links a:hover,
+.trip-links svg {
+  color: var(--clay);
+}
+.trip-links svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+#included,
+.trip-detail #itinerary,
+.detail-grid li[id] {
+  scroll-margin-top: 96px;
+}
+.vz-trip .vi-wrap {
+  padding-bottom: 48px;
+}
+.trip-detail .detail-grid {
+  margin: 0;
+  border: 0;
+}
+.trip-detail .trip-guide {
+  margin-inline: calc((100% - 100vw) / 2);
+}
+.trip-guide #questions {
+  background:
+    radial-gradient(ellipse at 12% 50%, #1e3c32, transparent 56%), var(--ink);
+  color: var(--paper);
+  padding-block: clamp(44px, 5vw, 78px);
+}
+.trip-guide #questions :is(.eyebrow, em, summary svg) {
+  color: var(--gold);
+}
+.trip-guide #questions p {
+  color: #e3dfd3;
+}
+.trip-guide #questions details {
+  border-color: #e6c18a42;
+}
+.trip-guide #questions summary {
+  line-height: 1.45;
+}
+.trip-guide #questions p strong {
+  color: var(--paper);
+}
+.trip-guide #questions .pill:hover {
+  color: white;
+  background: #9f3513;
+}
+.trip-guide #questions .actions {
+  margin-top: 22px;
+}
+.trip-guide .vg-stop p {
+  line-height: 1.65;
+}
+.trip-guide #places p + .vg-stop {margin-top:18px}
+.trip-guide #questions details:has(summary:focus-visible) {outline:2px solid var(--gold);outline-offset:4px}
+.trip-guide #questions summary {scroll-margin-block:94px}
+.trip-guide #questions details[open] summary {color:var(--gold)}
+.trip-guide #questions .actions a {min-height:44px}
+.trip-guide #questions a:hover {color:var(--gold)}
+.trip-guide #questions .actions .pill:hover {color:white}
+.trip-links a {scroll-margin-block:100px}
+.trip-guide #places h2 {
+  text-wrap: balance;
+}
+.trip-detail .detail-grid li span {
+  line-height: 1.65;
+}
+.vz-trip .vi-layout article h3 {
+  border-bottom: 1px solid #193e311d;
+  padding-bottom: 15px;
+}
+.vz-trip .vi-layout article li p {
+  line-height: 1.65;
+}
+.vz-trip .vi-layout article h3 span {
+  flex: none;
+}
+@media (max-width: 620px) {
+  .trip-links {
+    justify-content: space-between;
+    gap: 3px;
+    font-size: clamp(10px, 3.1vw, 13px);
+    padding: 12px 0;
+  }
+  .trip-links a {
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .trip-links svg {
+    width: 19px;
+    height: 19px;
+  }
+  .vz-trip .vi-layout article h3 {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .trip-guide #questions {
+    padding-bottom: 86px;
+  }
+}

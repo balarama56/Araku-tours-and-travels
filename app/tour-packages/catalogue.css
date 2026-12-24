@@ -1,0 +1,95 @@
+.catalogue #packages {
+  padding-bottom: 92px;
+}
+.catalogue-tools,
+.catalogue-empty {
+  grid-column: 1/-1;
+}
+.catalogue-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.catalogue-tools strong {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  margin-right: auto;
+}
+.catalogue-tools label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.catalogue-tools select {
+  border: 1px solid #163d322b;
+  background: #fffdf8;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #123d32;
+  max-width: 100%;
+}
+.catalogue-tools button,
+.catalogue-empty a {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+}
+.catalogue-tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.catalogue .tour-services svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.65;
+}
+.catalogue .vz-card .vz-image [data-city="1"] {
+  background-position: 2.61% 16.63%;
+  background-size: 328.086% 338.071%;
+}
+.catalogue .vz-card .vz-image [data-city="2"] {
+  background-position: 50% 22.8%;
+  background-size: 328.086% 418.87%;
+}
+.catalogue .vz-card .vz-image [data-city="3"] {
+  background-position: 97.39% 16.63%;
+  background-size: 328.086% 338.071%;
+}
+@media (min-width: 871px) {
+  .catalogue .vz-card h2 {
+    min-height: 2.5em;
+  }
+}
+@media (max-width: 870px) {
+  .catalogue-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  .catalogue-tools label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalogue-tools button {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .catalogue-tools select {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .catalogue .tour-services li {
+    font-size: 10px;
+    padding-inline: 2px;
+  }
+}

@@ -1,0 +1,314 @@
+/* Shared by the collection, scheduled itinerary and custom trip templates. */
+body .vz,
+body .vz #packages,
+body .trip-detail #packages {
+  background: var(--paper);
+}
+body:has(.trip-detail) header {
+  background: var(--ink);
+}
+body .vz .vz-hero,
+.trip-detail .detail-top {
+  background:
+    radial-gradient(ellipse at 74% 45%, #224337, transparent 53%), var(--ink);
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: 6vw;
+  align-items: center;
+}
+body .vz .vz-hero {
+  padding: 138px 7vw 60px;
+  min-height: 0;
+}
+body .vz-trip .vz-hero {
+  padding-bottom: 85px;
+}
+.vz .vz-hero:before {
+  display: none;
+}
+.vz .vz-hero picture,
+.trip-detail .detail-photo {
+  grid-area: 1/2;
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  width: 100%;
+  height: clamp(270px, 26vw, 425px);
+  min-height: 0;
+  border-radius: 50% 50% 0 0 / 62% 62% 0 0;
+  outline: 1px solid #ddba807d;
+  outline-offset: 7px;
+  overflow: visible;
+}
+.vz-hero picture:after,
+.trip-detail .detail-photo:after {
+  content: "✦";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #11241e;
+  border: 1px solid #ddba8088;
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 18px;
+}
+.vz .vz-hero img,
+.trip-detail .detail-photo img {
+  border-radius: inherit;
+  display: block;
+}
+body .vz .vz-hero h1,
+.trip-detail .detail-top h1,
+.vi-layout h2,
+.trip-detail .detail-grid h2,
+.catalogue .catalogue-tools strong {
+  font:
+    400 clamp(34px, 4.3vw, 68px)/1.02 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+body .vz-trip .vz-hero h1,
+.trip-detail .detail-top h1 {
+  font-size: clamp(34px, 3.8vw, 58px);
+}
+.vz .vz-hero .copy p,
+.detail-top .detail-copy p {
+  color: #dfdfd4;
+}
+.vz .vz-back,
+.detail-top .detail-meta,
+.detail-top .detail-meta span,
+.detail-price strong {
+  color: var(--gold);
+}
+.vz .vz-back,
+.detail-top .detail-meta {
+  font:
+    500 11px/1.4 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.vz .vz-hero .glass {
+  background: transparent;
+  border-color: #e6c18a80;
+  color: var(--paper);
+}
+.vz .vz-hero .glass:hover {
+  background: #284237;
+}
+.trip-detail .detail-top {
+  margin-inline: calc((100% - 100vw) / 2);
+  padding: 44px max(6vw, calc((100vw - 1120px) / 2)) 50px;
+}
+body .trip-detail {
+  padding-top: 0;
+}
+.trip-detail .detail-path {
+  color: var(--gold);
+  margin: 0 calc((100% - 100vw) / 2);
+  padding: 96px max(5vw, calc((100vw - 1120px) / 2)) 0;
+  background: var(--ink);
+}
+.detail-top .tour-services {
+  background: transparent;
+  color: var(--paper);
+}
+.detail-top .tour-services svg {
+  color: var(--gold);
+}
+.detail-top .tour-services li + li,
+.detail-top .detail-meta span {
+  border-color: #dfba8050;
+}
+.trip-detail .detail-copy .pill,
+.vi-layout .vi-summary .pill,
+.vz .tour-actions .tour-book,
+.trip-detail .tour-actions .tour-book {
+  background: var(--clay);
+  color: white;
+}
+.trip-detail .detail-copy .pill:hover,
+.vi-layout .vi-summary .pill:hover,
+.vz .tour-actions .tour-book:hover,
+.trip-detail .tour-actions .tour-book:hover {
+  background: #943619;
+}
+.vz .tour-actions a,
+.trip-detail .tour-actions a {
+  border-radius: 28px;
+}
+.vz .tour-services svg,
+.vz .vi-facts svg,
+.vz .vi-facts strong,
+.vz .vi-layout .eyebrow,
+.vz .vz-fare strong {
+  color: #9b3d1a;
+}
+.vz .vz-image b {
+  background: var(--ink);
+  color: var(--gold);
+}
+.vz .vi-facts,
+.vz .vi-layout article,
+.trip-detail .detail-grid section:first-child {
+  background: #fffcf6;
+  border: 1px solid #50351721;
+  box-shadow: 0 10px 30px -20px #3023104d;
+  border-radius: 18px;
+}
+.trip-detail .detail-grid section:first-child {
+  padding: 22px;
+}
+.vi-layout h2 {
+  font-size: clamp(32px, 3vw, 44px);
+}
+.vi-layout .vi-summary h2,
+.trip-detail .detail-grid h2,
+.catalogue .catalogue-tools strong {
+  font-size: 30px;
+}
+.vz .vi-layout article h3 span,
+.trip-detail .detail-grid li strong {
+  background: #f7e6d6;
+  color: #943619;
+}
+.vz .vi-layout ol li:before {
+  background: var(--clay);
+  box-shadow: 0 0 0 4px #f7e6d6;
+}
+.vz .vi-summary,
+.trip-detail .detail-grid section + section {
+  background: var(--ink);
+  color: var(--paper);
+}
+.vi-layout .vi-summary :is(li, p),
+.trip-detail .detail-grid section + section :is(p, small) {
+  color: #dfdfd4;
+}
+.vi-layout .vi-summary :is(svg, h3),
+.trip-detail .detail-places a {
+  color: var(--gold);
+  border-color: #dfba8035;
+}
+.vi-layout .vi-summary .place-link {
+  color: var(--gold);
+}
+.day-links {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.day-links a {
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #18382d40;
+  padding: 9px 14px;
+  border-radius: 40px;
+}
+.day-links a:hover,
+.day-links a:focus-visible {
+  color: var(--paper);
+  background: var(--ink);
+}
+.vi-layout article:target {
+  border-color: var(--clay);
+}
+@media (max-width: 830px) {
+  body .vz .vz-hero,
+  .trip-detail .detail-top {
+    grid-template-columns: 100%;
+    gap: 28px;
+    text-align: center;
+  }
+  body .vz .vz-hero {
+    padding: 108px 5vw 34px;
+  }
+  body .vz-trip .vz-hero {
+    padding-bottom: 62px;
+  }
+  .trip-detail .detail-top {
+    padding: 40px 5vw 32px;
+  }
+  .vz .vz-hero picture,
+  .trip-detail .detail-photo {
+    grid-area: 1/1;
+    width: min(92%, 430px);
+    height: clamp(164px, 46vw, 220px);
+    margin: auto;
+  }
+  .vz .vz-hero .copy,
+  .vz .vz-hero .copy p,
+  .vz .vz-hero .vz-back,
+  .detail-top .detail-copy,
+  .detail-copy .detail-meta {
+    margin-inline: auto;
+  }
+  .vz .vz-hero .copy p,
+  .detail-top .detail-copy p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 490px;
+    text-wrap: pretty;
+  }
+  .vz .vz-hero .actions,
+  .vz .vz-hero .eyebrow,
+  .detail-top .actions,
+  .detail-top .detail-meta {
+    justify-content: center;
+  }
+  .vz .vz-hero .eyebrow i {
+    display: none;
+  }
+  .vz .vz-back {
+    font-size: 10px;
+  }
+  .trip-detail .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .trip-detail .detail-photo span {
+    justify-content: center;
+  }
+  .detail-top .detail-copy .tour-services {
+    margin-inline: auto;
+  }
+  .day-links a {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 370px) {
+  body .vz .vz-hero .pill {
+    font-size: 11px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .trip-detail .detail-top .actions {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vz .vz-hero picture,
+  .trip-detail .detail-photo {
+    animation: enter 0.7s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .vi-layout article,
+    .detail-grid section,
+    .vz .tour-body {
+      animation: journal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
+  }
+}

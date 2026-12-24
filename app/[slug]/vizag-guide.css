@@ -1,0 +1,246 @@
+.vg-links,
+.vg-split,
+.vg-services {
+  display: flex;
+  justify-content: space-between;
+}
+.vg-links {
+  margin: 0 auto;
+  width: min(92%, 1260px);
+  padding: 24px 0 18px;
+  border-bottom: 1px solid #15362d26;
+  font-size: 13px;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #496257;
+}
+.vg-links div {
+  flex-wrap: wrap;
+  display: flex;
+  gap: 10px;
+}
+.vg-links div + div {
+  gap: 22px;
+  font-weight: 650;
+  color: #15362d;
+}
+.vg-links a:hover,
+.vg a:not(.pill):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vz .vg-links + #packages {
+  padding-top: 24px;
+}
+.vg {
+  --edge: max(6vw, calc((100vw - 1160px) / 2));
+}
+.vg section {
+  padding: clamp(44px, 5vw, 82px) var(--edge);
+  scroll-margin-top: 70px;
+}
+.vg-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  gap: 7vw;
+}
+.vg #places {
+  background: #eee6d9;
+  align-items: stretch;
+}
+.vg figure {
+  margin: 0;
+  position: relative;
+  border-radius: 220px 220px 16px 16px;
+  overflow: hidden;
+  outline: 1px solid #93602f70;
+  outline-offset: 7px;
+  min-height: 320px;
+}
+.vg figure img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+}
+.vg figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 80px 22px 22px;
+  color: var(--paper);
+  background: linear-gradient(transparent, #071612df);
+  font-size: 14px;
+}
+.vg h2 {
+  font:
+    400 clamp(34px, 3.6vw, 52px)/1.06 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  margin: 14px 0 24px;
+  text-wrap: balance;
+}
+.vg h2 em {
+  font-style: italic;
+  color: #98411e;
+  font-size: 1em;
+}
+.vg h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  font-weight: 640;
+  margin: 0 0 7px;
+}
+.vg p {
+  font-size: 15px;
+  color: #385249;
+  margin: 0;
+  text-wrap: pretty;
+}
+.vg .eyebrow,
+.vg-stop span {
+  color: #98411e;
+  font-size: 11px;
+}
+.vg-stop {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid #15362d29;
+}
+.vg-stop:last-child {
+  padding-bottom: 0;
+}
+.vg-stop span {
+  font:
+    italic 28px/1 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.vg a {
+  font-size: 13px;
+  font-weight: 650;
+}
+.vg-stop a,
+.vg .actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vg-stop a {
+  margin-top: 9px;
+  color: #943619;
+}
+.vg #inclusions {
+  background:
+    radial-gradient(ellipse at 80% 20%, #213f33, transparent 60%), var(--ink);
+  color: var(--paper);
+}
+.vg #inclusions :is(svg, em, .eyebrow) {
+  color: var(--gold);
+}
+.vg #inclusions p {
+  color: #dfdfd4;
+}
+.vg-services {
+  gap: 4vw;
+  margin-top: 36px;
+}
+.vg-services > div {
+  flex: 1;
+  border-top: 1px solid #dfba8044;
+  padding-top: 22px;
+}
+.vg-services h3 {
+  margin-top: 14px;
+}
+.vg .actions {
+  margin: 24px 0 18px;
+}
+.vg .pill {
+  min-height: 44px;
+  background: var(--clay);
+  color: white;
+  padding-inline: 18px;
+}
+.vg summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  font-size: 16px;
+}
+.vg summary::-webkit-details-marker {
+  display: none;
+}
+.vg summary svg {
+  flex: none;
+  color: var(--clay);
+  transition: transform 0.2s;
+}
+.vg details[open] svg {
+  transform: rotate(45deg);
+}
+.vg details p {
+  margin-top: 10px;
+}
+.vg #questions {
+  padding-bottom: 100px;
+}
+@media (max-width: 870px) {
+  .vg-links {
+    max-width: 480px;
+    padding-block: 20px;
+    font-size: 12px;
+  }
+  .vg-links div + div {
+    gap: 17px;
+  }
+  .vg .vg-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .vg figure {
+    min-height: clamp(205px, 52vw, 350px);
+    border-radius: 36vw 36vw 10px 10px;
+  }
+  .vg figure img {
+    object-position: center;
+  }
+  .vg-services {
+    flex-direction: column;
+    gap: 21px;
+    margin-top: 22px;
+  }
+  .vg-services > div {
+    padding-top: 16px;
+  }
+  .vg-services h3 {
+    display: inline-block;
+    margin: 0 0 8px 12px;
+  }
+  .vg-services svg {
+    vertical-align: middle;
+  }
+  .vg p {
+    font-size: 14px;
+  }
+  .vg-stop {
+    gap: 14px;
+  }
+  .vg summary {
+    font-size: 15px;
+  }
+  .vg a {
+    font-size: 12px;
+  }
+  .vz .vg-links + #packages {
+    padding-bottom: 38px;
+  }
+}

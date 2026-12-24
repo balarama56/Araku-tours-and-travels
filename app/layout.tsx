@@ -1,0 +1,43 @@
+import { Footer } from "./footer";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/instrument-serif/400.css";
+import "./style.css";
+import "./sections.css";
+import { Header } from "./ui";
+import { site } from "./data";
+export const metadata = {
+  metadataBase: new URL(site),
+  title: "Araku Tours & Travels | Andhra Pradesh Tour Packages",
+  description:
+    "Explore Vizag, Araku Valley, Lambasingi and Maredumilli. Compare Andhra Pradesh tour packages and plan a customized trip.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Araku Tours & Travels | Andhra Pradesh Tour Packages",
+    description:
+      "Compare trips from Vizag to Araku Valley and Lambasingi, or plan a Maredumilli forest stay from Rajahmundry.",
+    type: "website",
+    url: "/",
+    siteName: "Araku Tours & Travels",
+    images: ["/hero.webp"],
+  },
+};
+import { PackageMenu } from "./package-menu";
+import "./package-menu.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "./premium.css";
+import "./package-theme.css";
+import SmoothScroll from "./smooth";
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN">
+      <body id="top">
+        <SmoothScroll />
+        <Header>
+          <PackageMenu />
+        </Header>
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

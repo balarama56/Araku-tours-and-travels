@@ -1,0 +1,164 @@
+.destination .vg #places {
+  background: var(--paper);
+  align-items: start;
+}
+.destination .vg-links {
+  width: min(88%, 1160px);
+}
+.destination .vg-stop {
+  scroll-margin-top: 92px;
+}
+.destination .vg-stop:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.destination-intro dl {
+  margin: 24px 0 18px;
+  border-top: 1px solid #193e3128;
+}
+.destination-intro dl div {
+  border-bottom: 1px solid #193e3128;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  padding: 13px 0;
+}
+.destination-intro dd {
+  margin: 0;
+  font-weight: 650;
+  color: #943619;
+}
+.destination-intro a {
+  color: #426155;
+}
+.destination-tours {
+  width: min(92%, 1260px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 50px;
+}
+.destination-tours h2 {
+  font:
+    400 clamp(30px, 3.4vw, 46px)/1.05 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.destination-tours a {
+  color: #933919;
+  font-size: 14px;
+  font-weight: 650;
+}
+.destination-tours a:hover {
+  text-decoration: underline;
+}
+body .destination #packages {
+  padding-top: 25px;
+  background: var(--paper);
+}
+.destination .vg #questions {
+  background: #eee6d9;
+}
+.destination .vg #questions details[open] summary {
+  color: #943619;
+}
+.destination .vg .pill:hover {
+  background: #993715;
+}
+@media (min-width: 871px) and (min-height: 680px) {
+  .destination-intro {
+    position: sticky;
+    top: 110px;
+  }
+}
+@media (max-width: 870px) {
+  .destination-tours {
+    max-width: 476px;
+    padding-top: 34px;
+  }
+  .destination .vg-links {
+    max-width: none;
+  }
+  .destination .vg #places {
+    gap: 38px;
+  }
+  .destination .vg-stop:first-child {
+    border-top: 1px solid #15362d29;
+    padding-top: 18px;
+  }
+}
+@media (scripting: none) {
+  body:has(.destination) header {
+    background: var(--ink);
+    height: 70px;
+  }
+}
+.katiki-photo {
+  display: block;
+  width: 100%;
+  height: clamp(155px, 20vw, 250px);
+  object-fit: cover;
+  border-radius: 18px;
+  margin-top: 16px;
+}
+.destination .coast-story {
+  background: #eee6d9;
+}
+.coast-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 3vw, 44px);
+}
+.coast-pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.75;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.coast-pair h3 {
+  margin-top: 10px;
+}
+.coast-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 15px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.coast-actions .pill {
+  font-size: 13px;
+  min-height: 44px;
+  display: inline-flex;
+}
+.coast-actions details {
+  max-width: 420px;
+  border: 0;
+  padding: 10px 0;
+}
+.coast-actions summary,
+.coast-actions details p {
+  font-size: 13px;
+}
+.coast-actions details a {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .coast-pair {
+    grid-template-columns: 1fr;
+  }
+  .coast-pair img {
+    aspect-ratio: 1.48;
+  }
+  .destination .vg-links div + div {
+    column-gap: 13px;
+  }
+}

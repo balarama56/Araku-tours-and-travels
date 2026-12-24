@@ -1,0 +1,111 @@
+.photo-page #gallery {
+  padding: clamp(40px, 5vw, 78px) max(5vw, (100vw - 1260px) / 2) 90px;
+  background: var(--paper);
+  scroll-margin-top: 72px;
+}
+.photo-page .gallery-head h2 {
+  font:
+    400 clamp(34px, 3.5vw, 52px)/1.1 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.01em;
+  margin: 12px 0;
+}
+.photo-page h2 em {
+  color: #98411e;
+  font-size: inherit;
+}
+.photo-page .filters {
+  margin: 10px 0;
+}
+.photo-page .filters button {
+  min-height: 42px;
+}
+.photo-count {
+  font-size: 14px;
+  color: #385249;
+  margin-top: 10px;
+}
+.photo-count a {
+  color: #983912;
+  font-weight: 650;
+}
+.photo-page .album {
+  grid-auto-rows: clamp(105px, 11vw, 162px);
+}
+.photo-page
+  .album[data-count="14"]
+  .frame:is(
+    :nth-child(3),
+    :nth-child(4),
+    :nth-child(5),
+    :nth-child(8),
+    :nth-child(9),
+    :nth-child(10)
+  ),
+.photo-page .album[data-count="3"] .frame {
+  grid-column: span 4;
+}
+.photo-page .album[data-count="14"] .frame:first-child {
+  grid-column: span 7;
+}
+.photo-page .album[data-count="14"] .frame:nth-child(2) {
+  grid-column: span 5;
+}
+.photo-page .mat:after {
+  background: linear-gradient(transparent 45%, #041c19bb);
+}
+.photo-page .viewer {
+  overscroll-behavior: contain;
+}
+.photo-page details a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .photo-page .vz-whatsapp {
+    right: 12px;
+    transform: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .photo-page .vz-whatsapp span {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .photo-page #gallery .album {
+    grid-auto-rows: 42vw;
+  }
+  .photo-page #gallery .album .frame:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .photo-page #gallery .album .frame:first-child,
+  .photo-page #gallery .album[data-count="14"] .frame:nth-child(6),
+  .photo-page #gallery .album[data-count="2"] .frame:nth-child(n),
+  .photo-page #gallery .album[data-count="4"] .frame:last-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .photo-page .location {
+    right: 8px;
+  }
+  .photo-page .location svg {
+    flex: none;
+  }
+  .photo-page .filters {
+    gap: 6px;
+  }
+  .photo-page .filters button {
+    padding: 8px 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-page .frame,
+  .photo-page .viewer img {
+    animation: none;
+  }
+}

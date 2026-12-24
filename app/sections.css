@@ -1,0 +1,250 @@
+.block,
+footer {
+  padding: 90px var(--pad);
+  scroll-margin-top: 60px;
+}
+.block .eyebrow {
+  color: #946220;
+}
+.split,
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.filters button[aria-pressed="true"] {
+  background: #123d32;
+  color: white;
+}
+#packages,
+#gallery {
+  background: #edece4;
+}
+details {
+  padding: 18px 0;
+  border-top: 1px solid #84938e60;
+  line-height: 1.6;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details a {
+  text-decoration: underline;
+}
+#plan,
+footer {
+  background: #103830;
+  color: #f7f5ef;
+}
+#plan .eyebrow {
+  color: var(--gold);
+}
+.full {
+  grid-column: 1/-1;
+}
+label {
+  font-size: 14px;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: #ffffff14;
+  color: white;
+  padding: 14px;
+  margin-top: 8px;
+  color-scheme: dark;
+  min-width: 0;
+}
+option {
+  background: #123d32;
+}
+input[type="checkbox"] {
+  accent-color: #e9ab55;
+  margin-right: 9px;
+}
+#about p {
+  max-width: 660px;
+}
+.filters button {
+  border: 1px solid #123d3244;
+  border-radius: 30px;
+  padding: 10px 17px;
+  font-size: 14px;
+}
+.closing {
+  background: url(/coast.webp) center/cover;
+  position: relative;
+  isolation: isolate;
+  color: white;
+  padding-block: 150px;
+}
+.closing:before {
+  background: linear-gradient(90deg, #041916db, #04191638);
+}
+footer .actions {
+  margin-bottom: 30px;
+}
+@media (max-width: 800px) {
+  .split,
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .block,
+  footer {
+    padding: 62px 6vw;
+  }
+  .closing {
+    padding-top: 130px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 370px) {
+  .actions .pill {
+    font-size: 11px;
+    padding: 0 10px;
+  }
+  .rail a {
+    font-size: 10px;
+  }
+}
+.split {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4vw;
+}
+.mapcopy h2 {
+  font-size: clamp(28px, 3.1vw, 46px);
+}
+.mapcopy p {
+  min-height: 5em;
+}
+.relief {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #72976d 55%, #71afbf 80%);
+  aspect-ratio: 1.56;
+}
+.relief canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pin,
+.overview {
+  position: absolute;
+  font-weight: 650;
+  font-size: 13px;
+  background: #fffffa;
+  color: #11372d;
+  box-shadow: 0 3px 13px #001b2255;
+  border-radius: 24px;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+.pin {
+  transform: translate(-50%, calc(-100% - 13px));
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.pin:before {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 3px solid #fff;
+  bottom: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f6ac3b;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px #ffdb865c,
+    0 2px 7px #0007;
+}
+.pin:hover,
+.pin[aria-pressed="true"] {
+  background: #123d32;
+  color: white;
+  z-index: 2;
+}
+.overview {
+  display: none;
+  top: 14px;
+  left: 14px;
+  align-items: center;
+  gap: 7px;
+}
+.live .overview {
+  display: flex;
+}
+.relief small {
+  position: absolute;
+  bottom: 9px;
+  right: 12px;
+  font-size: 11px;
+  background: #fffc;
+  padding: 3px 7px;
+  border-radius: 8px;
+}
+.relief small a {
+  text-decoration: underline;
+}
+.stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.stops button {
+  border: 1px solid #123d3244;
+  border-radius: 30px;
+  font-weight: 550;
+  padding: 10px 13px;
+  font-size: 13px;
+}
+.stops button[aria-pressed="true"] {
+  color: white;
+  background: #123d32;
+}
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mapcopy p {
+    min-height: 0;
+  }
+}
+@media (max-width: 600px) {
+  .relief {
+    aspect-ratio: 1.24;
+  }
+  .pin,
+  .overview {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .stops button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .stops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .relief small {
+    font-size: 10px;
+  }
+}

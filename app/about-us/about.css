@@ -1,0 +1,16 @@
+@media (max-width: 740px) {
+  .vz-whatsapp.about-chat {
+    right: 12px;
+    transform: none;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .about-chat span {
+    display: none;
+  }
+  .destination-index:has(.about-chat) #routes h2 {
+    padding-right: 40px;
+  }
+}
