@@ -27,7 +27,7 @@ export function GroupPage({
   const url = site + "/" + p.slug;
   const crumbs = [
     ["Home", ""],
-    ["Tour Packages", "tour-packages"],
+    ["Trips by Group", "trips-by-group"],
     [p.title, p.slug],
   ];
   const [heading, tip, help] = g.help;

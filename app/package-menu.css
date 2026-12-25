@@ -174,9 +174,6 @@ header .nav-panel .pm-all:hover {
   align-content: start;
   margin: 0;
 }
-.pm-groups strong {
-  display: block;
-}
 .pm-groups .pm-grid {
   margin-bottom: 0;
   gap: 8px;
@@ -197,7 +194,6 @@ header .nav-panel .pm-all:hover {
   font-weight: 500;
   margin-top: 5px;
 }
-.pm-groups strong,
 .pm-sights strong {
   color: var(--gold);
   font-size: 11px;

@@ -306,7 +306,11 @@ export function Footer() {
           ))}
         </div>
         <div className="foot-links foot-groups">
-          <h3>Trips by Group</h3>
+          <h3>
+            <a href="/trips-by-group">
+              Trips by Group <ArrowUpRight size={14} aria-hidden />
+            </a>
+          </h3>
           {audiences.map((p) => (
             <a key={p.slug} href={"/" + p.slug}>
               {p.title} <ArrowUpRight size={14} aria-hidden />

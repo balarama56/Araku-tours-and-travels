@@ -54,7 +54,7 @@ footer.agency {
 .foot-links svg {
   flex-shrink: 0;
 }
-.foot-groups a {
+.foot-groups > a {
   justify-content: space-between;
   width: 100%;
   min-height: 44px;

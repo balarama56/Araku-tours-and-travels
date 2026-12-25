@@ -25,7 +25,7 @@ assert(!footerLinks.includes('/blog'))
 const sightPaths=["/araku-coffee-museum","/araku-pinery","/borra-caves-tour","/chaparai-waterfalls","/coffee-plantation-tour","/kailasagiri","/katiki-waterfalls","/padmapuram-gardens","/pets-and-wings-araku-valley","/rk-beach","/tribal-museum-araku"]
 const directory=p.locator('footer details').filter({has:p.locator('.foot-sights')})
 assert.deepEqual(await directory.locator('a').evaluateAll(links=>links.map(a=>a.pathname).sort()),sightPaths)
-const groupPaths=Object.keys(require('../app/choices.json').audiences).map(slug=>'/'+slug).sort()
+const groupPaths=['/trips-by-group',...Object.keys(require('../app/choices.json').audiences).map(slug=>'/'+slug)].sort()
 assert.deepEqual(await p.locator('footer .foot-groups a').evaluateAll(links=>links.map(a=>a.pathname).sort()),groupPaths)
 for(const width of [1366,390,320,950,1200,1201,1321,1481]){
 await p.setViewportSize({width,height:width===950?390:850})

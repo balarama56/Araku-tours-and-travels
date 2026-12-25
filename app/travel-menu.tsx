@@ -4,6 +4,7 @@ import {
   CarFront,
   Hotel,
   MapPinned,
+  Users,
 } from "lucide-react";
 import { entries, audiences, inventory } from "./travel";
 import { groupGuide } from "./group-guides";
@@ -144,7 +145,11 @@ export function SightMenu() {
 export function GroupMenu() {
   return (
     <div className="pm-groups">
-      <strong>Trips by Group</strong>
+      <a className="pm-all" href="/trips-by-group">
+        <Users size={19} aria-hidden />
+        All trips by group
+        <ArrowUpRight size={17} aria-hidden />
+      </a>
       <div className="pm-grid">
         {audiences.map(({ slug, title }) => {
           const guide = groupGuide(slug)!;
