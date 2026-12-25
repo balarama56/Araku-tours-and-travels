@@ -54,6 +54,15 @@ footer.agency {
 .foot-links svg {
   flex-shrink: 0;
 }
+.foot-groups a {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  border-bottom: 1px solid #d7e9df26;
+}
+.foot-groups svg {
+  color: #ffca79;
+}
 .foot-links a:hover {
   transform: translateX(3px);
 }

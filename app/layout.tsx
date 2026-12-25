@@ -22,7 +22,7 @@ export const metadata = {
     images: ["/hero.webp"],
   },
 };
-import { ServicesMenu, HotelMenu, SightMenu } from "./travel-menu";
+import { ServicesMenu, HotelMenu, SightMenu, GroupMenu } from "./travel-menu";
 import { PackageMenu } from "./package-menu";
 import "./package-menu.css";
 import "@fontsource/instrument-serif/400-italic.css";
@@ -37,6 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Header
           panels={{
             packages: <PackageMenu />,
+            groups: <GroupMenu />,
             services: <ServicesMenu />,
             destinations: <DestinationMenu />,
             places: <SightMenu />,

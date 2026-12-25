@@ -5,7 +5,8 @@ import {
   Hotel,
   MapPinned,
 } from "lucide-react";
-import { entries, audiences } from "./travel";
+import { entries, audiences, inventory } from "./travel";
+import { groupGuide } from "./group-guides";
 
 export const attractions = entries.filter((e) => e.category === 2);
 export const sightGroups = [
@@ -138,6 +139,36 @@ export function SightMenu() {
         ))}
       </div>
     </>
+  );
+}
+export function GroupMenu() {
+  return (
+    <div className="pm-groups">
+      <strong>Trips by Group</strong>
+      <div className="pm-grid">
+        {audiences.map(({ slug, title }) => {
+          const guide = groupGuide(slug)!;
+          const price = Math.min(...inventory[slug].map((o) => o.price));
+          return (
+            <a key={slug} href={"/" + slug}>
+              <img
+                src={"/tour-" + guide.hero + ".webp"}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+              />
+              <span>
+                {title}
+                <small>
+                  From ₹{price.toLocaleString("en-IN")} / {guide.unit}
+                </small>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 export function AudienceMenu() {

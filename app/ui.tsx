@@ -43,6 +43,7 @@ export function DestinationMenu() {
 
 const menus = {
   packages: ["Tour Packages", "package-menu"],
+  groups: ["Trips by Group", "group-menu"],
   services: ["Services", "services-menu"],
   destinations: ["Destinations", "destination-menu"],
   places: ["Places to Visit", "places-menu"],
@@ -67,7 +68,7 @@ export function Header({
     function outside(e: Event) {
       if (!header.current?.contains(e.target as Node)) close();
     }
-    const screen = matchMedia("(max-width:1100px)");
+    const screen = matchMedia("(max-width:1200px)");
     screen.addEventListener("change", close);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
