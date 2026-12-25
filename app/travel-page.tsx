@@ -6,28 +6,6 @@ import { quote } from "./vizag-offers";
 import { Reviews } from "./reviews";
 import "./travel.css";
 
-const faq = [
-  [
-    "What does a starting price cover?",
-    "Check the unit beside each price. Standard tours usually show the fare for two, while family and group offers use the stated party size. Room type and travel dates can change the total.",
-  ],
-  [
-    "Can we arrive by train?",
-    "Yes. Share your station and arrival time. A train ride to Araku needs its own confirmed ticket unless your quote expressly includes it.",
-  ],
-  [
-    "Which costs should I check?",
-    "Ask for an itemised quote for rooms, meals, entry fees, driver allowance, tolls and parking. Local jeeps and optional waterfall visits may cost extra.",
-  ],
-  [
-    "Can we adjust a sunrise visit?",
-    "Agree on a backup with your driver the previous evening. Visibility, local access and road conditions can change the route.",
-  ],
-  [
-    "Does an enquiry confirm a booking?",
-    "No. Wait for written availability, the final price and payment and cancellation terms before making arrangements.",
-  ],
-];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 export function TravelPage({ page: p }: { page: Entry }) {
   const { slug, title, category } = p;
@@ -167,13 +145,6 @@ export function TravelPage({ page: p }: { page: Entry }) {
             </div>
           </>
         )}
-        {slug === "faqs" &&
-          faq.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
         {slug === "testimonials" && <Reviews />}
         {category !== 0 && (
           <div className="desk-links">

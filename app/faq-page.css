@@ -1,0 +1,139 @@
+.faq-page .faq-tools {
+  padding-bottom: 30px;
+}
+.faq-search,
+.faq-shortcuts,
+.faq-related,
+.faq-related a,
+.faq-search button {
+  display: flex;
+  align-items: center;
+}
+.faq-search {
+  background: #fffdf8;
+  border: 1px solid #15362d38;
+  gap: 12px;
+  max-width: 720px;
+  border-radius: 30px;
+  padding: 0 16px 0 20px;
+  color: #98411e;
+}
+.faq-search:focus-within {
+  outline: 2px solid #98411e;
+  outline-offset: 3px;
+}
+.faq-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  height: 54px;
+  border: none;
+  outline: 0;
+  padding: 0;
+}
+.faq-search button {
+  justify-content: center;
+  min-width: 40px;
+  min-height: 44px;
+}
+.faq-shortcuts,
+.faq-related {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.faq-shortcuts a {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #15362d33;
+  border-radius: 24px;
+  padding: 0 16px;
+}
+.faq-shortcuts a:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.faq-tools [role="status"]:not(:empty) {
+  margin-top: 16px;
+}
+.faq-topic {
+  border-top: 1px solid #15362d21;
+}
+.faq-topic:nth-child(even) {
+  background: #f4edde;
+}
+.faq-topic img {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 15vw, 245px);
+  object-fit: cover;
+  border-radius: 22px;
+}
+.faq-page .faq-topic h2 {
+  font-size: clamp(32px, 3vw, 46px);
+  margin: 20px 0 8px;
+}
+.faq-related {
+  gap: 4px 16px;
+  margin-top: 6px;
+}
+.faq-related a,
+.faq-back {
+  gap: 4px;
+  min-height: 36px;
+  color: #963d1e;
+  font-weight: 650;
+  font-size: 14px;
+}
+.faq-back {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 16px;
+}
+.faq-page .faq-topic details {
+  border-bottom: 1px solid #15362d33;
+  padding: 0;
+}
+.faq-page .faq-topic summary {
+  padding: 18px 0;
+  cursor: pointer;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.faq-page .faq-topic details p {
+  line-height: 1.7;
+  margin: 0;
+  padding-bottom: 18px;
+}
+.faq-contact {
+  background: #eee6d9;
+}
+.faq-contact .actions {
+  margin: 20px 0 40px;
+}
+@media (max-width: 870px) {
+  .faq-page .faq-topic {
+    gap: 6px;
+  }
+  .faq-topic img {
+    height: clamp(150px, 45vw, 260px);
+  }
+  .faq-related a,
+  .faq-back {
+    min-height: 42px;
+  }
+  .faq-page .faq-shortcuts a {
+    padding-inline: 12px;
+    min-height: 44px;
+  }
+  .faq-search {
+    padding: 0 10px 0 14px;
+    gap: 8px;
+  }
+}
