@@ -4,6 +4,10 @@
   "compatibility_date": "2026-01-15",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "routes": [
+    { "pattern": "arakutoursandtravels.com/*", "zone_name": "arakutoursandtravels.com" },
+    { "pattern": "www.arakutoursandtravels.com/*", "zone_name": "arakutoursandtravels.com" }
+  ],
   "vars": { "CF_ENQUIRY_RUNTIME": "worker" },
   "assets": {
     "directory": ".next/cloudflare",

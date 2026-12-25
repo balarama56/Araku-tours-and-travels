@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, copyFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
-const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://araku-tours-and-travels.araku-tour-packages.workers.dev";
+const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://arakutoursandtravels.com";
 execFileSync(process.execPath, ["node_modules/next/dist/bin/next", "build", "--webpack"], {
   stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_SITE_URL: origin },
 });
