@@ -56,11 +56,7 @@ export function TravelPage({ page: p }: { page: Entry }) {
   const url = site + "/" + slug;
   const schema = {
     "@context": "https://schema.org",
-    "@type": tour
-      ? "TouristTrip"
-      : category === 5 && slug !== "blog"
-        ? "Article"
-        : "WebPage",
+    "@type": tour ? "TouristTrip" : "WebPage",
     name: title,
     headline: title,
     description: p.intro,
@@ -88,15 +84,7 @@ export function TravelPage({ page: p }: { page: Entry }) {
       <section className="desk-top">
         <img src={"/tour-" + p.image + ".webp"} alt="" fetchPriority="high" />
         <div>
-          <a
-            href={
-              category === 0
-                ? "/"
-                : category === 5 && slug !== "blog"
-                  ? "/blog"
-                  : "/travel-desk"
-            }
-          >
+          <a href={category === 0 ? "/" : "/travel-desk"}>
             Araku Tours &amp; Travels / {categories[category]}
           </a>
           <h1>{title}</h1>
@@ -204,7 +192,7 @@ export function TravelPage({ page: p }: { page: Entry }) {
             (e) => e.category === i && e.slug !== slug,
           );
           const cards =
-            category === 0 || slug === "blog" || slug === "hotel-booking"
+            category === 0 || slug === "hotel-booking"
               ? others
               : others
                   .filter((e) => e.image === p.image)
