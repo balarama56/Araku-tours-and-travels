@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown, Map } from "lucide-react";
+import { AudienceMenu } from "./travel-menu";
 import { specials } from "./specials";
 import { tours } from "./data";
 import { offers } from "./vizag-offers";
@@ -53,6 +54,7 @@ export function PackageMenu() {
           Build your own trip <ArrowUpRight size={16} aria-hidden />
         </a>
       </div>
+      <AudienceMenu />
       <details className="pm-more">
         <summary>
           Individual itineraries <ChevronDown size={16} aria-hidden />

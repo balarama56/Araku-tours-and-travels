@@ -16,8 +16,7 @@ body header {
 }
 body header.dark,
 header nav.open,
-header #package-menu,
-header #destination-menu,
+header .nav-panel,
 body footer {
   background-color: var(--ink);
 }

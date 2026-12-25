@@ -21,7 +21,7 @@ export default function SmoothScroll() {
           autoRaf: true,
           lerp: 0.11,
           allowNestedScroll: true,
-          prevent: (node) => node.matches("dialog, nav.open, #package-menu"),
+          prevent: (node) => node.matches("dialog, nav.open, .nav-panel"),
         });
     }
     sync();

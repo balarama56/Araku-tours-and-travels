@@ -41,10 +41,21 @@ function DestinationMenu() {
   );
 }
 
-export function Header({ children }: { children: React.ReactNode }) {
+const menus = {
+  packages: ["Tour Packages", "package-menu"],
+  services: ["Services", "services-menu"],
+  places: ["Destinations", "destination-menu"],
+  hotels: ["Hotel Bookings", "hotel-menu"],
+} as const;
+type MenuKey = keyof typeof menus;
+export function Header({
+  panels,
+}: {
+  panels: Record<MenuKey, React.ReactNode>;
+}) {
   const [dark, set] = useState(false),
     [menu, toggle] = useState(false),
-    [drop, show] = useState<"packages" | "places" | null>(null);
+    [drop, show] = useState<MenuKey | null>(null);
   const header = useRef<HTMLElement>(null);
   const mobile = useRef<HTMLButtonElement>(null);
   function close() {
@@ -105,9 +116,8 @@ export function Header({ children }: { children: React.ReactNode }) {
         <Logo />
         <nav id="main-nav" aria-label="Main" className={menu ? "open" : ""}>
           <a href="/#home">Home</a>
-          {(["places", "packages"] as const).map((key) => {
-            const isPlaces = key === "places";
-            const id = isPlaces ? "destination-menu" : "package-menu";
+          {(Object.keys(menus) as MenuKey[]).map((key) => {
+            const [label, id] = menus[key];
             const expanded = drop === key;
             return (
               <div className="nav-group" key={key}>
@@ -132,18 +142,18 @@ export function Header({ children }: { children: React.ReactNode }) {
                     }
                   }}
                 >
-                  {isPlaces ? "Destinations" : "Tour Packages"}
+                  {label}
                   <ChevronDown size={14} aria-hidden />
                 </button>
-                <div id={id} hidden={!expanded}>
-                  {expanded && (isPlaces ? <DestinationMenu /> : children)}
+                <div className="nav-panel" id={id} hidden={!expanded}>
+                  {expanded && key === "places" && <DestinationMenu />}
+                  {expanded && panels[key]}
                 </div>
               </div>
             );
           })}
           <a href="/about-us">About Us</a>
           <a href="/gallery">Gallery</a>
-          <a href="/travel-desk">Travel Desk</a>
           <a href="/contact-us">Contact Us</a>
         </nav>
         <a className="pill white" href="/#plan">

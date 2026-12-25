@@ -13,13 +13,40 @@ const destinations=p.locator('#destination-menu'),trigger=p.locator('button[aria
 const paths=['/destinations','/vizag','/araku','/lambasingi','/maredumilli','/vanjangi','/#map']
 for(const path of paths.slice(0,-1))assert.equal((await p.request.get(base+path)).status(),200)
 await p.goto(base+"/")
-for(const width of [1366,390,320,950,960]){
+const servicePaths=['/travel-desk','/cab-service-in-vizag','/cab-services-in-kakinada','/bus-travels-in-vizag','/faqs','/testimonials']
+const hotelPaths=['/hotel-booking','/vizag-hotels','/araku-hotels','/lambasingi-hotels','/maredumilli-hotels','/apple-resorts-araku','/hotel-rajadhani-grand-araku']
+const footerLinks=await p.locator('footer a').evaluateAll(links=>links.map(a=>a.pathname))
+const sitemap=await (await p.request.get(base+'/sitemap.xml')).text()
+for(const [,href] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){
+  const path=new URL(href).pathname
+  assert(footerLinks.includes(path),'Missing footer link '+path)
+}
+assert(!footerLinks.includes('/blog'))
+for(const width of [1366,390,320,950,960,1121]){
 await p.setViewportSize({width,height:width===950?390:850})
 await p.waitForTimeout(500)
 if(width<=950)await mobile.click()
+else assert(await p.locator('header nav').evaluate(nav=>{
+  const logo=nav.previousElementSibling.getBoundingClientRect()
+  const book=nav.nextElementSibling.getBoundingClientRect()
+  const bounds=nav.getBoundingClientRect()
+  return logo.right<=bounds.left && bounds.right<=book.left && book.right<=innerWidth
+}),'Header overlap at '+width)
+for(const [name,id,urls] of [['Services','services-menu',servicePaths],['Hotel Bookings','hotel-menu',hotelPaths]]){
+  const toggle=p.getByRole('button',{name,exact:true}),panel=p.locator('#'+id)
+  await toggle.click()
+  await panel.waitFor()
+  assert.deepEqual(await panel.locator('a').evaluateAll(links=>links.map(a=>a.pathname).sort()),urls.slice().sort())
+  assert.equal(await p.locator('header .nav-panel:visible').count(),1)
+  assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth),'Overflow in '+id+' at '+width)
+  await panel.locator('a').last().click({trial:true})
+  await p.keyboard.press('Escape')
+  assert(await toggle.evaluate(el=>el===document.activeElement))
+}
 await trigger.click()
 await destinations.locator('.pm-all').waitFor()
-assert.deepEqual(await destinations.locator('a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),paths)
+assert.deepEqual(await destinations.locator('a:not(details a)').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),paths)
+assert.equal(await destinations.locator('details a').count(),11)
 await destinations.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
 if([1366,390].includes(width))await sharp(await p.screenshot()).resize(width>950?650:230).toFile('tests/qdestmenu'+width+'.png')

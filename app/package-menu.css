@@ -1,6 +1,106 @@
 header nav button[aria-expanded="true"] {
   color: var(--gold);
 }
+header .nav-panel[hidden] {
+  display: none;
+}
+header .nav-panel {
+  line-height: 1.35;
+  font-size: 14px;
+}
+header .nav-panel .pm-help,
+header .nav-panel .pm-featured {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  border-top: 1px solid #ffffff21;
+  padding-top: 6px;
+}
+header .nav-panel .pm-featured strong {
+  width: 100%;
+  padding: 8px 10px 2px;
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+header .nav-panel .pm-help a,
+header .nav-panel .pm-featured a,
+header .nav-panel .pm-rides a {
+  flex: auto;
+  border-radius: 11px;
+  padding: 9px 10px;
+  justify-content: space-between;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+header .nav-panel .pm-help a {
+  justify-content: center;
+  color: var(--gold);
+  font-size: 13px;
+}
+header .nav-panel :is(.pm-help, .pm-featured, .pm-rides) a:hover {
+  background: #ffffff12;
+}
+.pm-rides {
+  margin: 8px 0;
+}
+.pm-rides span {
+  flex: 1;
+  font-weight: 650;
+}
+.pm-rides small {
+  display: block;
+  color: #bed1c9;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.pm-rides svg,
+.pm-featured svg {
+  color: var(--gold);
+  flex: none;
+}
+@media (min-width: 951px) {
+  header #services-menu {
+    width: 390px;
+  }
+  body header nav {
+    gap: clamp(12px, 1.55vw, 28px);
+  }
+  body header nav > a,
+  body header nav button,
+  body header > .pill {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 951px) and (max-width: 1120px) {
+  body header nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+  body header nav button {
+    gap: 3px;
+  }
+  body header .logo {
+    font-size: 30px;
+  }
+  body header > .pill {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 530px) {
+  header .nav-panel .pm-featured a {
+    width: 100%;
+  }
+  header #package-menu .pm-help {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
 header nav button[aria-expanded="true"] svg,
 .pm-more[open] summary svg {
   transform: rotate(180deg);
@@ -10,7 +110,7 @@ header nav :focus-visible {
   outline-offset: 2px;
   border-radius: 6px;
 }
-:is(#package-menu, #destination-menu) {
+header .nav-panel {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -28,7 +128,7 @@ header nav :focus-visible {
   scrollbar-width: thin;
   scrollbar-color: #647d72 transparent;
 }
-:is(#package-menu, #destination-menu) a,
+header .nav-panel a,
 .pm-more summary {
   display: flex;
   align-items: center;
@@ -36,14 +136,14 @@ header nav :focus-visible {
   text-decoration: none;
   min-height: 44px;
 }
-:is(#package-menu, #destination-menu) .pm-all {
+header .nav-panel .pm-all {
   background: var(--gold);
   color: #112b25;
   border-radius: 12px;
   padding: 0 15px;
   font-weight: 700;
 }
-:is(#package-menu, #destination-menu) .pm-all:hover {
+header .nav-panel .pm-all:hover {
   background: #ffd28b;
 }
 .pm-all svg:last-child,
@@ -96,14 +196,14 @@ header nav :focus-visible {
   color: var(--gold);
   margin: 14px 0 6px;
 }
-:is(#package-menu, #destination-menu) .pm-more a {
+header .nav-panel .pm-more a {
   padding: 8px 10px;
   border-radius: 7px;
   min-height: 38px;
   font-weight: 450;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(#package-menu, #destination-menu):not([hidden]) {
+  header .nav-panel:not([hidden]) {
     animation: package-in 0.2s ease-out;
   }
   @keyframes package-in {
@@ -139,7 +239,7 @@ header nav :focus-visible {
     min-width: 36px;
     min-height: 44px;
   }
-  :is(#package-menu, #destination-menu) {
+  header .nav-panel {
     position: static;
     transform: none;
     width: 100%;
@@ -151,7 +251,7 @@ header nav :focus-visible {
     padding: 10px;
     margin-bottom: 8px;
   }
-  :is(#package-menu, #destination-menu) .pm-more a {
+  header .nav-panel .pm-more a {
     min-height: 44px;
   }
   .pm-grid img {

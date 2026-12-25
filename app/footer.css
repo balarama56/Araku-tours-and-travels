@@ -119,6 +119,32 @@ footer.agency {
   padding: 0;
   border-block: 1px solid #d7e9df40;
 }
+.foot-columns.foot-planning {
+  margin: 36px var(--pad) 0;
+  border-top: 1px solid #d7e9df40;
+  padding: 32px 0 0;
+}
+.foot-directory + .foot-directory {
+  margin-top: 0;
+  border-top: 0;
+}
+.foot-sights a {
+  color: #d6e6df;
+  line-height: 1.5;
+}
+@media (max-width: 650px) {
+  .foot-columns.foot-planning {
+    gap: 24px;
+  }
+  .foot-directory > .foot-sights {
+    gap: 0;
+  }
+  .foot-sights a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 .foot-directory summary {
   color: var(--paper);
   display: flex;

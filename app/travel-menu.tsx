@@ -1,0 +1,115 @@
+import {
+  ArrowUpRight,
+  BusFront,
+  CarFront,
+  ChevronDown,
+  Hotel,
+  MapPinned,
+} from "lucide-react";
+import { entries, audiences } from "./travel";
+
+export const attractions = entries.filter((e) => e.category === 2);
+export const stays = entries.filter(
+  (e) => e.category === 3 && e.slug.endsWith("-hotels"),
+);
+export const properties = entries.filter(
+  (e) => e.category === 3 && !stays.includes(e) && e.slug !== "hotel-booking",
+);
+export const services = entries.filter((e) => e.category === 4);
+
+export function HotelMenu() {
+  return (
+    <>
+      <a className="pm-all" href="/hotel-booking">
+        <Hotel size={19} aria-hidden />
+        All hotel bookings
+        <ArrowUpRight size={17} aria-hidden />
+      </a>
+      <div className="pm-grid">
+        {stays.map((s) => (
+          <a href={"/" + s.slug} key={s.slug}>
+            <img
+              src={"/tour-" + s.image + ".webp"}
+              alt=""
+              width="46"
+              height="38"
+              loading="lazy"
+            />
+            {s.title}
+          </a>
+        ))}
+      </div>
+      <div className="pm-featured">
+        <strong>Featured in Araku</strong>
+        {properties.map((p) => (
+          <a key={p.slug} href={"/" + p.slug}>
+            {p.title}
+            <ArrowUpRight size={15} aria-hidden />
+          </a>
+        ))}
+      </div>
+    </>
+  );
+}
+export function ServicesMenu() {
+  return (
+    <>
+      <a className="pm-all" href="/travel-desk">
+        <MapPinned size={19} aria-hidden />
+        Travel Desk
+        <ArrowUpRight size={17} aria-hidden />
+      </a>
+      <div className="pm-rides">
+        {services.map((s) => {
+          const bus = s.slug.startsWith("bus-");
+          const Icon = bus ? BusFront : CarFront;
+          return (
+            <a key={s.slug} href={"/" + s.slug}>
+              <Icon size={21} aria-hidden />
+              <span>
+                {s.title}
+                <small>
+                  {bus
+                    ? "Group outings and event transfers"
+                    : s.slug.endsWith("vizag")
+                      ? "Airport pickups and hill trips"
+                      : "Station pickups and city rides"}
+                </small>
+              </span>
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          );
+        })}
+      </div>
+      <div className="pm-help">
+        <a href="/faqs">FAQs</a>
+        <a href="/testimonials">Traveller feedback</a>
+      </div>
+    </>
+  );
+}
+export function SightMenu() {
+  return (
+    <details className="pm-more">
+      <summary>
+        Places to visit <ChevronDown size={16} aria-hidden />
+      </summary>
+      {attractions.map((p) => (
+        <a key={p.slug} href={"/" + p.slug}>
+          {p.title}
+        </a>
+      ))}
+    </details>
+  );
+}
+export function AudienceMenu() {
+  return (
+    <div className="pm-help">
+      {audiences.map((p) => (
+        <a key={p.slug} href={"/" + p.slug}>
+          {p.title.replace(/^Araku | Tour Packages$| Packages$/g, "")}
+        </a>
+      ))}
+    </div>
+  );
+}

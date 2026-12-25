@@ -1,5 +1,7 @@
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { guidePlaces as places, phone, site, business } from "./data";
+import { attractions, stays, properties, services } from "./travel-menu";
+import { audiences } from "./travel";
 import { Logo } from "./logo";
 import { groups, more } from "./package-menu";
 import "./footer.css";
@@ -201,7 +203,6 @@ export function Footer() {
             <a href="/gallery">Gallery</a>
             <a href="/contact-us">Contact Us</a>
             <a href="/travel-desk">Travel desk</a>
-            <a href="/hotel-booking">Hotel bookings</a>
             <a href="/faqs">FAQs</a>
             <a href="/testimonials">Traveller feedback</a>
           </div>
@@ -274,6 +275,52 @@ export function Footer() {
           {!phone && <small>Choose a recipient in WhatsApp.</small>}
         </div>
       </div>
+      <div className="foot-columns foot-planning">
+        <div className="foot-links">
+          <h3>Services</h3>
+          {services.map((s) => (
+            <a key={s.slug} href={"/" + s.slug}>
+              {s.title}
+            </a>
+          ))}
+        </div>
+        <div className="foot-links">
+          <h3>
+            <a href="/hotel-booking">Hotel Bookings</a>
+          </h3>
+          {stays.map((p) => (
+            <a key={p.slug} href={"/" + p.slug}>
+              {p.title}
+            </a>
+          ))}
+        </div>
+        <div className="foot-links">
+          <h3>Featured stays</h3>
+          {properties.map((p) => (
+            <a key={p.slug} href={"/" + p.slug}>
+              {p.title}
+            </a>
+          ))}
+        </div>
+        <div className="foot-links">
+          <h3>Trips by group</h3>
+          {audiences.map((p) => (
+            <a key={p.slug} href={"/" + p.slug}>
+              {p.title}
+            </a>
+          ))}
+        </div>
+      </div>
+      <details className="foot-directory">
+        <summary>Places to visit</summary>
+        <div className="foot-sights">
+          {attractions.map((p) => (
+            <a key={p.slug} href={"/" + p.slug}>
+              {p.title}
+            </a>
+          ))}
+        </div>
+      </details>
       <details className="foot-directory">
         <summary>Individual itineraries &amp; custom trips</summary>
         <div>
