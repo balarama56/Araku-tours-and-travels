@@ -27,8 +27,7 @@ export function PlacePage({
   const destination = p.route === "vizag-tour-packages" ? "Vizag" : "Araku";
   const crumbs = [
     ["Home", ""],
-    ["Destinations", "destinations"],
-    [destination, destination.toLowerCase()],
+    ["Places to Visit", "places-to-visit"],
     [p.title, p.slug],
   ];
   const url = site + "/" + p.slug;

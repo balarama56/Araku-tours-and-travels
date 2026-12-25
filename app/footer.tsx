@@ -216,6 +216,9 @@ export function Footer() {
               {p.name}
             </a>
           ))}
+          <a href="/places-to-visit">
+            All places to visit <ArrowUpRight size={14} />
+          </a>
           <a href="/#map">
             Explore map <ArrowUpRight size={14} />
           </a>

@@ -112,25 +112,32 @@ export function ServicesMenu() {
 }
 export function SightMenu() {
   return (
-    <div className="pm-sights">
-      {sightGroups.map(({ title, links }) => (
-        <div key={title} className="pm-grid">
-          <strong>{title}</strong>
-          {links.map((p) => (
-            <a key={p.slug} href={"/" + p.slug}>
-              <img
-                src={"/places/" + p.slug + "-small.webp"}
-                width="46"
-                height="38"
-                alt=""
-                loading="lazy"
-              />
-              {p.title}
-            </a>
-          ))}
-        </div>
-      ))}
-    </div>
+    <>
+      <a className="pm-all" href="/places-to-visit">
+        <MapPinned size={19} aria-hidden />
+        All places to visit
+        <ArrowUpRight size={17} aria-hidden />
+      </a>
+      <div className="pm-sights">
+        {sightGroups.map(({ title, links }) => (
+          <div key={title} className="pm-grid">
+            <strong>{title}</strong>
+            {links.map((p) => (
+              <a key={p.slug} href={"/" + p.slug}>
+                <img
+                  src={"/places/" + p.slug + "-small.webp"}
+                  width="46"
+                  height="38"
+                  alt=""
+                  loading="lazy"
+                />
+                {p.title}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
 export function AudienceMenu() {

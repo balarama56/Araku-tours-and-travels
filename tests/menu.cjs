@@ -35,7 +35,7 @@ else assert(await p.locator('header nav').evaluate(nav=>{
   const bounds=nav.getBoundingClientRect()
   return logo.right+8<=bounds.left && bounds.right+8<=book.left && book.right<=innerWidth
 }),'Header overlap at '+width)
-for(const [name,id,urls] of [['Places to Visit','places-menu',sightPaths],['Services','services-menu',servicePaths],['Hotel Bookings','hotel-menu',hotelPaths]]){
+for(const [name,id,urls] of [['Places to Visit','places-menu',['/places-to-visit',...sightPaths]],['Services','services-menu',servicePaths],['Hotel Bookings','hotel-menu',hotelPaths]]){
   const toggle=p.getByRole('button',{name,exact:true}),panel=p.locator('#'+id)
   await toggle.click()
   await panel.waitFor()
