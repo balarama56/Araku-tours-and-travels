@@ -136,9 +136,6 @@ footer.agency {
   .foot-columns.foot-planning {
     gap: 24px;
   }
-  .foot-directory > .foot-sights {
-    gap: 0;
-  }
   .foot-sights a {
     display: flex;
     align-items: center;

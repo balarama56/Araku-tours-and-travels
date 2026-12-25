@@ -63,12 +63,12 @@ header .nav-panel :is(.pm-help, .pm-featured, .pm-rides) a:hover {
   color: var(--gold);
   flex: none;
 }
-@media (min-width: 951px) {
+@media (min-width: 1101px) {
   header #services-menu {
     width: 390px;
   }
   body header nav {
-    gap: clamp(12px, 1.55vw, 28px);
+    gap: clamp(12px, 1.2vw, 26px);
   }
   body header nav > a,
   body header nav button,
@@ -76,9 +76,12 @@ header .nav-panel :is(.pm-help, .pm-featured, .pm-rides) a:hover {
     white-space: nowrap;
   }
 }
-@media (min-width: 951px) and (max-width: 1120px) {
+@media (min-width: 1101px) and (max-width: 1320px) {
+  body header {
+    padding-inline: clamp(18px, calc(22vw - 222px), 5vw);
+  }
   body header nav {
-    gap: 10px;
+    gap: clamp(9px, calc(4vw - 35px), 15px);
     font-size: 12px;
   }
   body header nav button {
@@ -160,6 +163,26 @@ header .nav-panel .pm-all:hover {
   padding: 6px;
   border-radius: 11px;
 }
+.pm-sights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 6px;
+}
+.pm-sights .pm-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  margin: 0;
+}
+.pm-sights strong {
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 4px 6px 8px;
+  border-bottom: 1px solid #ffffff24;
+  margin-bottom: 4px;
+}
 .pm-grid img {
   border-radius: 8px;
   object-fit: cover;
@@ -217,7 +240,7 @@ header .nav-panel .pm-more a {
     }
   }
 }
-@media (max-width: 950px) {
+@media (max-width: 1100px) {
   header nav.open {
     gap: 0;
     padding: 8px 5vw calc(20px + env(safe-area-inset-bottom));
@@ -260,6 +283,10 @@ header .nav-panel .pm-more a {
   }
 }
 @media (max-width: 530px) {
+  .pm-sights {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2px;
+  }
   .pm-grid {
     grid-template-columns: 1fr;
     gap: 1px;

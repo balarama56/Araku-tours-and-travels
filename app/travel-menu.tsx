@@ -2,13 +2,35 @@ import {
   ArrowUpRight,
   BusFront,
   CarFront,
-  ChevronDown,
   Hotel,
   MapPinned,
 } from "lucide-react";
 import { entries, audiences } from "./travel";
 
 export const attractions = entries.filter((e) => e.category === 2);
+export const sightGroups = [
+  {
+    title: "Borra & Ananthagiri",
+    slugs: [
+      "borra-caves-tour",
+      "katiki-waterfalls",
+      "coffee-plantation-tour",
+      "pets-and-wings-araku-valley",
+    ],
+  },
+  {
+    title: "Araku town",
+    slugs: ["tribal-museum-araku", "araku-coffee-museum", "padmapuram-gardens"],
+  },
+  {
+    title: "Around the valley",
+    slugs: ["araku-pinery", "chaparai-waterfalls"],
+  },
+  { title: "Vizag coast", slugs: ["kailasagiri", "rk-beach"] },
+].map(({ title, slugs }) => ({
+  title,
+  links: slugs.map((slug) => attractions.find((p) => p.slug === slug)!),
+}));
 export const stays = entries.filter(
   (e) => e.category === 3 && e.slug.endsWith("-hotels"),
 );
@@ -90,16 +112,25 @@ export function ServicesMenu() {
 }
 export function SightMenu() {
   return (
-    <details className="pm-more">
-      <summary>
-        Places to visit <ChevronDown size={16} aria-hidden />
-      </summary>
-      {attractions.map((p) => (
-        <a key={p.slug} href={"/" + p.slug}>
-          {p.title}
-        </a>
+    <div className="pm-sights">
+      {sightGroups.map(({ title, links }) => (
+        <div key={title} className="pm-grid">
+          <strong>{title}</strong>
+          {links.map((p) => (
+            <a key={p.slug} href={"/" + p.slug}>
+              <img
+                src={"/places/" + p.slug + "-small.webp"}
+                width="46"
+                height="38"
+                alt=""
+                loading="lazy"
+              />
+              {p.title}
+            </a>
+          ))}
+        </div>
       ))}
-    </details>
+    </div>
   );
 }
 export function AudienceMenu() {

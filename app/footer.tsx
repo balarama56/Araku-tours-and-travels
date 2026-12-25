@@ -1,6 +1,6 @@
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { guidePlaces as places, phone, site, business } from "./data";
-import { attractions, stays, properties, services } from "./travel-menu";
+import { sightGroups, stays, properties, services } from "./travel-menu";
 import { audiences } from "./travel";
 import { Logo } from "./logo";
 import { groups, more } from "./package-menu";
@@ -312,12 +312,17 @@ export function Footer() {
         </div>
       </div>
       <details className="foot-directory">
-        <summary>Places to visit</summary>
+        <summary>Places to Visit</summary>
         <div className="foot-sights">
-          {attractions.map((p) => (
-            <a key={p.slug} href={"/" + p.slug}>
-              {p.title}
-            </a>
+          {sightGroups.map(({ title, links }) => (
+            <div className="foot-links" key={title}>
+              <h3>{title}</h3>
+              {links.map((p) => (
+                <a key={p.slug} href={"/" + p.slug}>
+                  {p.title}
+                </a>
+              ))}
+            </div>
           ))}
         </div>
       </details>

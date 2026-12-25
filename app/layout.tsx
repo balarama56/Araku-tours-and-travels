@@ -4,7 +4,7 @@ import "@fontsource/instrument-serif/400.css";
 import "./style.css";
 import "./travel.css";
 import "./sections.css";
-import { Header } from "./ui";
+import { Header, DestinationMenu } from "./ui";
 import { site } from "./data";
 export const metadata = {
   metadataBase: new URL(site),
@@ -38,6 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           panels={{
             packages: <PackageMenu />,
             services: <ServicesMenu />,
+            destinations: <DestinationMenu />,
             places: <SightMenu />,
             hotels: <HotelMenu />,
           }}

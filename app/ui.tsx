@@ -13,7 +13,7 @@ import {
 import { Logo } from "./logo";
 import { guidePlaces, places, phone } from "./data";
 
-function DestinationMenu() {
+export function DestinationMenu() {
   return (
     <>
       <a className="pm-all" href="/destinations">
@@ -44,7 +44,8 @@ function DestinationMenu() {
 const menus = {
   packages: ["Tour Packages", "package-menu"],
   services: ["Services", "services-menu"],
-  places: ["Destinations", "destination-menu"],
+  destinations: ["Destinations", "destination-menu"],
+  places: ["Places to Visit", "places-menu"],
   hotels: ["Hotel Bookings", "hotel-menu"],
 } as const;
 type MenuKey = keyof typeof menus;
@@ -66,7 +67,7 @@ export function Header({
     function outside(e: Event) {
       if (!header.current?.contains(e.target as Node)) close();
     }
-    const screen = matchMedia("(max-width:950px)");
+    const screen = matchMedia("(max-width:1100px)");
     screen.addEventListener("change", close);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
@@ -146,7 +147,6 @@ export function Header({
                   <ChevronDown size={14} aria-hidden />
                 </button>
                 <div className="nav-panel" id={id} hidden={!expanded}>
-                  {expanded && key === "places" && <DestinationMenu />}
                   {expanded && panels[key]}
                 </div>
               </div>
