@@ -1,5 +1,6 @@
 import { appendFile, mkdir } from "node:fs/promises";
 import { guidePlaces, places } from "../../data";
+import { enquiryHtml } from "./email";
 
 // Only send the validated fields used by the two site forms.
 const fields = [
@@ -47,6 +48,7 @@ async function notifyTeam(values: Record<string, string>, received: string) {
         from,
         to: [recipient],
         subject: "Araku Tours & Travels | " + subject,
+        html: enquiryHtml(subject, received, values, fields),
         text: [subject, received, "", ...lines].join("\n"),
       }),
       signal: AbortSignal.timeout(8000),
