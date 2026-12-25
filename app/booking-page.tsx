@@ -75,12 +75,13 @@ export function BookingPage({
               ? ". I need a fare for my date, pickup, drop and passenger count, including any extra charges."
               : ". Please confirm availability, room options and the total with meals and taxes for my dates."),
         );
-  const parents = ride
-    ? ["Services", "travel-desk"]
-    : ["Hotel bookings", "hotel-booking"];
+  const parents =
+    ride || desk
+      ? ["Services", "services"]
+      : ["Hotel bookings", "hotel-booking"];
   const crumbs = [
     ["Home", ""],
-    ...(!directory ? [parents] : []),
+    ...(slug !== "hotel-booking" ? [parents] : []),
     ...(g.gallery ? [["Araku hotels", "araku-hotels"]] : []),
     [title, slug],
   ];

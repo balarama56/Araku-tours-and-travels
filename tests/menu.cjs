@@ -13,7 +13,7 @@ const destinations=p.locator('#destination-menu'),trigger=p.locator('button[aria
 const paths=['/destinations','/vizag','/araku','/lambasingi','/maredumilli','/vanjangi','/#map']
 for(const path of paths.slice(0,-1))assert.equal((await p.request.get(base+path)).status(),200)
 await p.goto(base+"/")
-const servicePaths=['/travel-desk','/cab-service-in-vizag','/cab-services-in-kakinada','/bus-travels-in-vizag','/faqs','/testimonials']
+const servicePaths=['/services','/travel-desk','/cab-service-in-vizag','/cab-services-in-kakinada','/bus-travels-in-vizag','/faqs','/testimonials']
 const hotelPaths=['/hotel-booking','/vizag-hotels','/araku-hotels','/lambasingi-hotels','/maredumilli-hotels','/apple-resorts-araku','/hotel-rajadhani-grand-araku']
 const footerLinks=await p.locator('footer a').evaluateAll(links=>links.map(a=>a.pathname))
 const sitemap=await (await p.request.get(base+'/sitemap.xml')).text()

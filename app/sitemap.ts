@@ -17,6 +17,7 @@ export default function sitemap() {
     { slug: "destinations" },
     { slug: "places-to-visit" },
     { slug: "trips-by-group" },
+    { slug: "services" },
     { slug: "tour-packages" },
     ...entries,
     ...places,

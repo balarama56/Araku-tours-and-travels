@@ -280,7 +280,11 @@ export function Footer() {
       </div>
       <div className="foot-columns foot-planning">
         <div className="foot-links">
-          <h3>Services</h3>
+          <h3>
+            <a href="/services">
+              Services <ArrowUpRight size={14} aria-hidden />
+            </a>
+          </h3>
           {services.map((s) => (
             <a key={s.slug} href={"/" + s.slug}>
               {s.title}

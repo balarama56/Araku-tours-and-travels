@@ -78,12 +78,19 @@ export function HotelMenu() {
 export function ServicesMenu() {
   return (
     <>
-      <a className="pm-all" href="/travel-desk">
+      <a className="pm-all" href="/services">
         <MapPinned size={19} aria-hidden />
-        Travel Desk
+        All services
         <ArrowUpRight size={17} aria-hidden />
       </a>
       <div className="pm-rides">
+        <a href="/travel-desk">
+          <MapPinned size={21} aria-hidden />
+          <span>
+            Travel Desk<small>Plan transport and stays together</small>
+          </span>
+          <ArrowUpRight size={16} aria-hidden />
+        </a>
         {services.map((s) => {
           const bus = s.slug.startsWith("bus-");
           const Icon = bus ? BusFront : CarFront;
