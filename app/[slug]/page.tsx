@@ -1,3 +1,5 @@
+import { PlacePage } from "../place-page";
+import { placeGuides } from "../place-guides";
 import { BookingPage } from "../booking-page";
 import { bookingGuides, photoURL } from "../booking-guides";
 import { entries, findEntry } from "../travel";
@@ -55,7 +57,8 @@ export async function generateMetadata({ params }: Props) {
   const page=findEntry(slug);
   if(page){
     const guide=bookingGuides[slug];
-    const social={title:guide?.title ?? page.title+" | Araku Tours & Travels",description:page.intro,images:[guide ? photoURL(guide.photo[0]) : "/tour-"+page.image+".webp"]};
+    const place=placeGuides[slug];
+    const social={title:place?.meta ?? guide?.title ?? page.title+" | Araku Tours & Travels",description:page.intro,images:[place ? "/places/"+slug+".webp" : guide ? photoURL(guide.photo[0]) : "/tour-"+page.image+".webp"]};
     return {title:social.title,description:page.intro,alternates:{canonical:"/"+slug},openGraph:{...social,url:"/"+slug},twitter:{...social,card:"summary_large_image"}};
   }
   if (slug === vanjangiCollection.slug) {
@@ -220,6 +223,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Detail({ params }: Props) {
   const { slug } = await params;
   const page=findEntry(slug);
+  if(page && placeGuides[slug])return <PlacePage page={page} guide={placeGuides[slug]}/>;
   if(page && bookingGuides[slug])return <BookingPage page={page} guide={bookingGuides[slug]}/>;
   if(page)return <TravelPage page={page}/>;
   if (slug === vanjangiCollection.slug)
