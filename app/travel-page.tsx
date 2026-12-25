@@ -3,7 +3,6 @@ import { site } from "./data";
 import { categories, entries, inventory, type Entry } from "./travel";
 import { specials } from "./specials";
 import { quote } from "./vizag-offers";
-import { Reviews } from "./reviews";
 import "./travel.css";
 
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
@@ -145,7 +144,6 @@ export function TravelPage({ page: p }: { page: Entry }) {
             </div>
           </>
         )}
-        {slug === "testimonials" && <Reviews />}
         {category !== 0 && (
           <div className="desk-links">
             <a href={"/" + p.route}>

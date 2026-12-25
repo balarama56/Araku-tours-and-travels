@@ -9,7 +9,7 @@ import {
   Play,
   Star,
 } from "lucide-react";
-import { places } from "./data";
+import { places, guidePlaces } from "./data";
 import "./reviews.css";
 
 type Testimonial = {
@@ -22,12 +22,21 @@ type Testimonial = {
 
 // Add only approved feedback here. Empty slots never show invented ratings.
 const published: Testimonial[] = [];
-const slides = places.map((place) => ({
+const destinationSlides = guidePlaces.map((place) => ({
   place,
   review: published.find((item) => item.destination === place.slug),
 }));
 
-export function Reviews() {
+const homeSlides = destinationSlides.filter(({place})=>places.some(p=>p.slug===place.slug));
+const prompts: Record<string,string> = {
+  vizag:"How did the timing work out between Kailasagiri and the Beach Road museums?",
+  araku:"What would you tell another traveller about the cave walk or your stay in Araku?",
+  lambasingi:"How easy was it to get from your cottage to the sunrise pickup?",
+  maredumilli:"Which part of the forest drive would you make more time for?",
+  vanjangi:"What helped you prepare for the early start and the walk to the viewpoint?",
+};
+export function Reviews({directory=false}:{directory?:boolean}) {
+  const slides=directory?destinationSlides:homeSlides;
   const [active, set] = useState(0),
     [playing, play] = useState(false),
     [hover, hold] = useState(false),
@@ -83,8 +92,11 @@ export function Reviews() {
         }
       }}
     >
-      <div className="eyebrow">Araku Tours &amp; Travels</div>
-      <h2 id="reviews-title">Customer reviews</h2>
+      <div className="eyebrow">{directory?"Traveller feedback":"Araku Tours & Travels"}</div>
+      <h2 id="reviews-title">{directory?<>Reviews by <em>destination</em></>:"Customer reviews"}</h2>
+      {directory && <div className="review-places" role="group" aria-label="Choose a destination">{slides.map(({place},i)=>
+        <button key={place.slug} type="button" aria-pressed={i===active} onClick={()=>select(i)}>{place.name}</button>
+      )}</div>}
       <div
         className="review-stage"
         onPointerEnter={(event) => hold(event.pointerType === "mouse")}
@@ -110,7 +122,7 @@ export function Reviews() {
             <article
               className="review-card"
               key={place.slug}
-              data-position={offset}
+              data-position={offset===count-1?3:Math.min(offset,2)}
               aria-hidden={i !== active}
               aria-label={place.name}
             >
@@ -157,6 +169,11 @@ export function Reviews() {
                     <blockquote>{review.quote}</blockquote>
                     <strong>{review.name}</strong>
                   </>
+                ) : directory ? (
+                  <div className="review-prompt" data-nosnippet="">
+                    <small>Review placeholder</small>
+                    <p>{prompts[place.slug]}</p>
+                  </div>
                 ) : (
                   <>
                     <p>

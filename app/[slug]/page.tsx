@@ -1,3 +1,4 @@
+import { TestimonialsPage, testimonialsMetadata } from "../testimonials-page";
 import { FaqPage, faqMetadata } from "../faq-page";
 import { HotelDirectory } from "../hotel-directory";
 import { GroupPage } from "../group-page";
@@ -58,6 +59,7 @@ function info(slug: string) {
 }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
+  if(slug==="testimonials")return testimonialsMetadata;
   if(slug==="faqs")return faqMetadata;
   const page=findEntry(slug);
   if(page){
@@ -232,6 +234,7 @@ export default async function Detail({ params }: Props) {
   const group=groupGuide(slug);
   if(page && group)return <GroupPage page={page} guide={group}/>;
   if(page && placeGuides[slug])return <PlacePage page={page} guide={placeGuides[slug]}/>;
+  if(slug==="testimonials")return <TestimonialsPage/>;
   if(slug==="faqs")return <FaqPage/>;
   if(page && slug==="hotel-booking")return <HotelDirectory page={page}/>;
   if(page && bookingGuides[slug])return <BookingPage page={page} guide={bookingGuides[slug]}/>;
