@@ -1,3 +1,4 @@
+import { HotelDirectory } from "../hotel-directory";
 import { GroupPage } from "../group-page";
 import { groupGuide } from "../group-guides";
 import { PlacePage } from "../place-page";
@@ -229,6 +230,7 @@ export default async function Detail({ params }: Props) {
   const group=groupGuide(slug);
   if(page && group)return <GroupPage page={page} guide={group}/>;
   if(page && placeGuides[slug])return <PlacePage page={page} guide={placeGuides[slug]}/>;
+  if(page && slug==="hotel-booking")return <HotelDirectory page={page}/>;
   if(page && bookingGuides[slug])return <BookingPage page={page} guide={bookingGuides[slug]}/>;
   if(page)return <TravelPage page={page}/>;
   if (slug === vanjangiCollection.slug)

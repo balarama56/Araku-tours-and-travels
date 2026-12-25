@@ -172,7 +172,7 @@ export const entries = [
     "hotel-booking",
     "Hotel bookings",
     0,
-    "Compare a coastal hotel with a valley cottage or a forest lodge. The right base can save a long drive before sunrise.",
+    "Compare hotels in Vizag, Araku cottages, Lambasingi sunrise stays and Maredumilli forest lodges. See starting rates and request a quote for your dates.",
     "Send your dates, adults, children, room count and budget. Request the final amount including taxes, extra beds, breakfast and cancellation terms.",
     trip,
   ),

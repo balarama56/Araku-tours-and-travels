@@ -14,6 +14,7 @@ import { phone, site } from "./data";
 import { entries, inventory, type Entry } from "./travel";
 import {
   bookingGuides,
+  mobilePhoto,
   photoURL,
   type BookingGuide,
   hotelHighlights,
@@ -27,12 +28,6 @@ const hotelLinks: Record<string, string> = {
   "Apple Resorts": "apple-resorts-araku",
   "Hotel Rajadhani Grand": "hotel-rajadhani-grand-araku",
 };
-const mobilePhoto = (key: string) =>
-  key.startsWith("/")
-    ? key === "/maredumilli-river-1152"
-      ? "/maredumilli-river-640.webp"
-      : "/tour-" + key.slice(1) + ".webp"
-    : photoURL("sm-" + key);
 
 export function BookingPage({
   page: p,

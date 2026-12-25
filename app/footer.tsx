@@ -293,7 +293,9 @@ export function Footer() {
         </div>
         <div className="foot-links">
           <h3>
-            <a href="/hotel-booking">Hotel Bookings</a>
+            <a href="/hotel-booking">
+              Hotel Bookings <ArrowUpRight size={14} aria-hidden />
+            </a>
           </h3>
           {stays.map((p) => (
             <a key={p.slug} href={"/" + p.slug}>
@@ -302,7 +304,7 @@ export function Footer() {
           ))}
         </div>
         <div className="foot-links">
-          <h3>Featured stays</h3>
+          <h3>Featured stays in Araku</h3>
           {properties.map((p) => (
             <a key={p.slug} href={"/" + p.slug}>
               {p.title}

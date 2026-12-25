@@ -34,7 +34,10 @@ const pages = [
       });
       assert.equal(response.status(), 200, slug);
       titles.add(await p.title());
-      const main = p.locator("main.stay");
+      const directory = slug === "hotel-booking";
+      const main = p.locator(
+        directory ? "main.destination-index" : "main.stay",
+      );
       assert.equal(await main.locator("h1").count(), 1, slug);
       const data = JSON.parse(
         await main.locator('script[type="application/ld+json"]').textContent(),
@@ -50,10 +53,45 @@ const pages = [
         faq.map((f) => f.acceptedAnswer.text),
       );
       for (const q of faq) questions.add(q.name);
-      const options = main.locator(".stay-grid > *");
+      const options = main.locator(
+        directory ? ".guide-tile" : ".stay-grid > *",
+      );
+      if (directory) {
+        const paths = await options.evaluateAll((links) =>
+          links.map((a) => a.pathname),
+        );
+        assert.deepEqual(
+          paths.slice().sort(),
+          [
+            "/apple-resorts-araku",
+            "/hotel-rajadhani-grand-araku",
+            ...Object.keys(hotels).map((s) => "/" + s),
+          ].sort(),
+        );
+        assert.deepEqual(
+          paths,
+          data[0].mainEntity.itemListElement.map(
+            (x) => new URL(x.item.url).pathname,
+          ),
+        );
+        for (const [key, rates] of Object.entries(hotels)) {
+          const label = await options
+            .nth(paths.indexOf("/" + key))
+            .locator(".guide-photo span")
+            .textContent();
+          assert(
+            label.includes(
+              Math.min(...rates.map((r) => r.price)).toLocaleString("en-IN"),
+            ),
+          );
+        }
+      }
       assert.equal(
         await options.count(),
-        data.find((o) => o["@type"] === "ItemList").numberOfItems,
+        (directory
+          ? data[0].mainEntity
+          : data.find((o) => o["@type"] === "ItemList")
+        ).numberOfItems,
       );
       for (const [i, item] of (hotels[slug] || []).entries()) {
         const text = await options.nth(i).innerText();
@@ -73,9 +111,14 @@ const pages = [
       );
       for (const width of [1366, 390, 320]) {
         await p.setViewportSize({ width, height: 844 });
-        await main
-          .locator("img")
-          .evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
+        await main.locator("img").evaluateAll((imgs) =>
+          Promise.all(
+            imgs.map((img) => {
+              img.loading = "eager";
+              return img.decode();
+            }),
+          ),
+        );
         assert.equal(
           await p.evaluate(() => document.documentElement.scrollWidth),
           width,
@@ -95,8 +138,8 @@ const pages = [
             .resize(width === 390 ? 240 : 650)
             .toFile("tests/" + slug + width + ".png");
       }
-      await main.locator("summary").first().click();
-      assert(await main.locator("details[open] p").isVisible());
+      await main.locator("summary").last().click();
+      assert(await main.locator("details").last().locator("p").isVisible());
     }
     assert.equal(questions.size, 44);
     assert.equal(titles.size, pages.length);

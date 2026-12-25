@@ -441,6 +441,12 @@ export const bookingGuides: Record<string, BookingGuide> = {
 };
 export const photoURL = (key: string) =>
   (key.startsWith("/") ? key : "/booking/" + key) + ".webp";
+export const mobilePhoto = (key: string) =>
+  key.startsWith("/")
+    ? key === "/maredumilli-river-1152"
+      ? "/maredumilli-river-640.webp"
+      : "/tour-" + key.slice(1) + ".webp"
+    : photoURL("sm-" + key);
 export const hotelHighlights: Record<string, string> = {
   "Apple Resorts": "Raised cottages, lawn camping and a tour desk",
   "Hotel Rajadhani Grand": "AC rooms, family accommodation and a tour desk",

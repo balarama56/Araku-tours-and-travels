@@ -1,14 +1,8 @@
-import { ArrowUpRight, MapPin, MessageCircle, Plus } from "lucide-react";
+import { DirectoryPage } from "../directory-page";
 import { site } from "../data";
 import { services } from "../travel-menu";
 import { findEntry } from "../travel";
 import { bookingGuides, photoURL } from "../booking-guides";
-import { quote } from "../vizag-offers";
-import "../[slug]/vizag-packages.css";
-import "../[slug]/vizag-guide.css";
-import "../destinations/destinations.css";
-import "../trips-by-group/groups.css";
-
 const title =
   "Travel Services | Vizag & Kakinada Cabs, Bus Hire & Trip Planning";
 const description =
@@ -87,187 +81,30 @@ const questions = [
     "Send a list of arrival times, stations or terminals and passenger counts for each arrival. Ask for the cost of separate pickups and compare it with one shared departure, including any waiting charges.",
   ],
 ];
-const schema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      url,
-      name: title,
-      description,
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: cards.length,
-        itemListElement: cards.map((p, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "Service",
-            "@id": site + "/" + p.slug,
-            name: p.title,
-            url: site + "/" + p.slug,
-            image: site + p.image,
-          },
-        })),
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: ["Home", "Services"].map((name, i) => ({
-        "@type": "ListItem",
-        name,
-        position: i + 1,
-        item: i ? url : site + "/",
-      })),
-    },
-    {
-      "@type": "FAQPage",
-      "@id": url + "#questions",
-      mainEntity: questions.map(([name, text]) => ({
-        "@type": "Question",
-        name,
-        acceptedAnswer: { "@type": "Answer", text },
-      })),
-    },
-  ],
-};
-
 export default function Services() {
   return (
-    <main className="vz destination-index group-index">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-        }}
-      />
-      <section className="vz-hero">
-        <picture>
-          <source media="(max-width:740px)" srcSet="/booking/sm-hills.webp" />
-          <img
-            src="/booking/hills.webp"
-            alt="Cars following a winding hill road through green plantations"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="copy">
-          <div className="eyebrow">
-            <i />
-            Andhra Pradesh
-          </div>
-          <h1>Services</h1>
-          <p>
-            From a station pickup in Kakinada to a coach trip from Vizag, choose
-            a ride that fits your plans. For a longer stay in the hills, arrange
-            your rooms and transport together.
-          </p>
-          <div className="actions">
-            <a className="pill" href="#guides">
-              Explore services <ArrowUpRight size={16} />
-            </a>
-            <a className="pill glass" href="/tour-packages">
-              Tour packages
-            </a>
-          </div>
-        </div>
-      </section>
-      <div className="vg-links">
-        <div>
-          <a href="/">Home</a> / <span aria-current="page">Services</span>
-        </div>
-        <div>
-          <a href="#guides">Services</a>
-          <a href="#questions">FAQs</a>
-          <a href="/#plan">Plan my trip</a>
-        </div>
-      </div>
-      <div className="vg">
-        <section id="guides">
-          <div className="eyebrow">
-            <i />
-            Travel desk & transport
-          </div>
-          <h2>
-            What do you <em>need for your trip?</em>
-          </h2>
-          <div className="guide-grid">
-            {cards.map((p) => {
-              const { slug } = p;
-
-              return (
-                <a key={slug} className="guide-tile" href={"/" + slug}>
-                  <div className="guide-photo">
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      src={p.thumb}
-                      alt={p.alt}
-                    />
-                    <span>{p.label}</span>
-                  </div>
-                  <div className="guide-copy">
-                    <div className="eyebrow">
-                      <MapPin size={14} />
-                      {p.location}
-                    </div>
-                    <h3>{p.title}</h3>
-                    <p>{p.copy}</p>
-                    <strong>
-                      {p.cta} <ArrowUpRight size={16} />
-                    </strong>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </section>
-        <section id="questions" className="vg-split">
-          <div>
-            <div className="eyebrow">
-              <i />
-              Before you book
-            </div>
-            <h2>
-              Planning <em>your pickup</em>
-            </h2>
-            <p>
-              Share your pickup point, destination, travel date and number of
-              bags for a more precise quote. If you need a room, include your
-              check-in and checkout dates.
-            </p>
-            <div className="actions">
-              <a className="pill" href="/contact-us">
-                Send an enquiry <ArrowUpRight size={16} />
-              </a>
-            </div>
-            <p>
-              <a href="/faqs">All FAQs</a> ·{" "}
-              <a href="/testimonials">Traveller feedback</a> ·{" "}
-              <a href="/hotel-booking">Hotel bookings</a>
-            </p>
-          </div>
-          <div>
-            {questions.map(([q, a], i) => (
-              <details key={q} open={i === 0}>
-                <summary>
-                  {q}
-                  <Plus size={18} aria-hidden />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-      </div>
-      <a
-        className="vz-whatsapp"
-        href={quote("travel services in Andhra Pradesh")}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <MessageCircle size={19} />
-        Plan on WhatsApp
-      </a>
-    </main>
+    <DirectoryPage
+      name="Services"
+      title={title}
+      description={description}
+      url={url}
+      hero="hills"
+      alt="Cars following a winding hill road through green plantations"
+      intro="From a station pickup in Kakinada to a coach trip from Vizag, choose a ride that fits your plans. For a longer stay in the hills, arrange your rooms and transport together."
+      action="Explore services"
+      label="Travel desk & transport"
+      heading={
+        <>
+          What do you <em>need for your trip?</em>
+        </>
+      }
+      cards={cards}
+      questions={questions}
+      advice="Share your pickup point, destination, travel date and number of bags for a more precise quote. If you need a room, include your check-in and checkout dates."
+      topic="your pickup"
+      enquiry="travel services in Andhra Pradesh"
+      related={["Hotel bookings", "/hotel-booking"]}
+      itemType="Service"
+    />
   );
 }

@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { entries, audiences, inventory } from "./travel";
 import { groupGuide } from "./group-guides";
+import { bookingGuides, mobilePhoto } from "./booking-guides";
 
 export const attractions = entries.filter((e) => e.category === 2);
 export const sightGroups = [
@@ -46,14 +47,14 @@ export function HotelMenu() {
     <>
       <a className="pm-all" href="/hotel-booking">
         <Hotel size={19} aria-hidden />
-        All hotel bookings
+        Explore all stays
         <ArrowUpRight size={17} aria-hidden />
       </a>
       <div className="pm-grid">
         {stays.map((s) => (
           <a href={"/" + s.slug} key={s.slug}>
             <img
-              src={"/tour-" + s.image + ".webp"}
+              src={mobilePhoto(bookingGuides[s.slug].photo[0])}
               alt=""
               width="46"
               height="38"
@@ -64,9 +65,17 @@ export function HotelMenu() {
         ))}
       </div>
       <div className="pm-featured">
-        <strong>Featured in Araku</strong>
+        <strong>Featured stays in Araku</strong>
         {properties.map((p) => (
           <a key={p.slug} href={"/" + p.slug}>
+            <img
+              src={mobilePhoto(bookingGuides[p.slug].photo[0])}
+              width="40"
+              height="36"
+              loading="lazy"
+              alt=""
+              style={{ objectFit: "cover", borderRadius: 8 }}
+            />
             {p.title}
             <ArrowUpRight size={15} aria-hidden />
           </a>
