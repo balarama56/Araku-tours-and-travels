@@ -10,6 +10,8 @@ import {
   Utensils,
   House,
 } from "lucide-react";
+import { specials } from "../specials";
+import { audiences } from "../travel";
 import { site, tours } from "../data";
 import { offers, quote } from "../vizag-offers";
 import { arakuOffers } from "../vizag-araku";
@@ -23,10 +25,11 @@ import { Catalogue } from "./catalogue";
 import { VizagGuide, VizagLinks } from "../[slug]/vizag-guide";
 import "../[slug]/vizag-packages.css";
 import "./catalogue.css";
+import "../travel.css";
 
 const title = "Andhra Pradesh Tour Packages | Vizag, Araku & Lambasingi";
 const description =
-  "Compare 1 to 5-day trips from Vizag and Rajahmundry to Araku, Lambasingi, Vanjangi and Maredumilli. Check prices for two, overnight stays and pickup points.";
+  "Compare 1 to 6-day trips from Vizag and Rajahmundry to Araku, Lambasingi, Vanjangi and Maredumilli. Check prices for two, overnight stays and pickup points.";
 const social = { title, description, images: ["/hero.webp"] };
 export const metadata = {
   title,
@@ -42,6 +45,7 @@ const groups = [
   ["Vizag", offers],
   ["Vizag & Araku", arakuOffers],
   ["Araku", hillOffers],
+  ["Araku", specials],
   ["Araku & Lambasingi", sunriseOffers],
   ["Vizag, Araku & Lambasingi", coastalOffers],
   ["Vanjangi", vanjangiOffers],
@@ -127,6 +131,7 @@ export default function AllPackages() {
         </div>
       </section>
       <VizagLinks kind="catalogue" />
+      <div className="desk-links" style={{width:"90%",margin:"22px auto",justifyContent:"center"}}>{audiences.map(a=><a key={a.slug} href={"/"+a.slug}>{a.title} ↗</a>)}</div>
       <Catalogue options={items.map(({ route, days }) => ({ route, days }))}>
         {items.map(({ o, cityImage, days }) => {
           const popular = [

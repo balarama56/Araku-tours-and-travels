@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown, Map } from "lucide-react";
+import { specials } from "./specials";
 import { tours } from "./data";
 import { offers } from "./vizag-offers";
 import { arakuOffers, arakuCollection } from "./vizag-araku";
@@ -11,7 +12,7 @@ import { vanjangiOffers, vanjangiCollection } from "./vanjangi-offers";
 export const groups = [
   { slug: "vizag-tour-packages", name: "Vizag", image: 4, trips: offers },
   { ...arakuCollection, name: "Vizag & Araku", image: 5, trips: arakuOffers },
-  { ...hillCollection, name: "Araku Valley", image: 0, trips: hillOffers },
+  { ...hillCollection, name: "Araku Valley", image: 0, trips: [...hillOffers,...specials] },
   {
     ...sunriseCollection,
     name: "Araku & Lambasingi",

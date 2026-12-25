@@ -342,6 +342,17 @@ export const notes: Record<string, RouteNotes> = {
     answer:
       "Yes. The overnight stops are Vizag, Araku and Lambasingi in order. Keep a small bag ready for the viewpoint and confirm luggage space in your vehicle.",
   },
+  "vizag-araku-lambasingi-6-days-tour-package": {
+    photo: 1,
+    heading: "Two sunrises on one circuit",
+    sights: [
+      ["Vizag’s two coastlines", "Keep the northern beach and museum visits together. The next day gives you time to travel south to Yarada and look back at the harbour from Dolphin’s Nose."],
+      ["A full day in the valley", "With two nights at the same base, you can leave for Madagada before dawn and come back to your room before the garden and pine forest circuit."],
+      ["From Kothapalli to the reservoir", "Take the waterfall road in daylight. Sleep near Lambasingi before the morning ridge drive and a final pause beside Thajangi Reservoir."],
+    ],
+    question: "How does the sixth day change the five-day tour?",
+    answer: "It adds a second night in Araku. This gives you a morning for Madagada as well as the final sunrise in Lambasingi. Cloud cover varies at both places.",
+  },
   "vizag-araku-lambasingi-5-days-tour-package": {
     photo: 1,
     heading: "The southern shore and the hill road",

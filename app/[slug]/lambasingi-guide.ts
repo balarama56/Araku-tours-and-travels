@@ -1,6 +1,6 @@
 import { lambasingiOffers } from "../lambasingi-catalogue";
 
-const [short, hills, sunrise, coast, circuit, extended] = lambasingiOffers.map(
+const [short, hills, sunrise, coast, circuit, extended, grand] = lambasingiOffers.map(
   ({ price }) => "₹" + price.toLocaleString("en-IN"),
 );
 
@@ -36,10 +36,11 @@ export const lambasingiGuide = {
       "Five days with a second day in Vizag",
       "Add Simhachalam Temple, Yarada Beach and Dolphin’s Nose to your coastal stay. After two nights in Vizag, spend one night each in Araku and Lambasingi before returning to the city.",
     ],
+    ["Six days with two nights in each of Vizag and Araku", "Keep a full day for Madagada and the valley gardens between the coastal circuit and your final night in Lambasingi."],
   ],
   pickup:
     "Start at your Vizag hotel, railway station or airport. The private cab covers the listed sightseeing stops, the early drive to Lambasingi Viewpoint and the return to Vizag. Driver allowance, tolls and parking are included.",
-  stay: "All six routes include the last night in Lambasingi. Earlier nights depend on the route you choose. Ask for the property names, room categories and morning pickup time before confirming.",
+  stay: "All seven routes include the last night in Lambasingi. Earlier nights depend on the route you choose. Ask for the property names, room categories and morning pickup time before confirming.",
   extras:
     "Budget for meals, entry tickets and personal expenses unless your quote includes them. If you want to visit Katiki Waterfalls near Borra Caves, ask about access, extra travel time and the local jeep fare.",
   prompt:
@@ -47,7 +48,7 @@ export const lambasingiGuide = {
   questions: [
     [
       "How much does a Lambasingi tour from Vizag cost for two?",
-      `Hill trips start at ${short} for two days, ${hills} for three days and ${sunrise} for four days. With Vizag sightseeing, starting fares are ${coast} for three days, ${circuit} for four days and ${extended} for five days. All prices are per couple.`,
+      `Hill trips start at ${short} for two days, ${hills} for three days and ${sunrise} for four days. With Vizag sightseeing, starting fares are ${coast} for three days, ${circuit} for four days, ${extended} for five days and ${grand} for six days. All prices are per couple.`,
     ],
     [
       "What’s different about the two three-day packages?",
@@ -55,7 +56,7 @@ export const lambasingiGuide = {
     ],
     [
       "Is sunrise visible every morning?",
-      "All six tours plan an early visit to Lambasingi Viewpoint. Cloud and mist can hide the sun. Confirm the departure time with your driver the evening before and bring a warm layer for the wait.",
+      "All seven tours plan an early visit to Lambasingi Viewpoint. Cloud and mist can hide the sun. Confirm the departure time with your driver the evening before and bring a warm layer for the wait.",
     ],
     [
       "Can we visit a strawberry farm and Thajangi Reservoir?",

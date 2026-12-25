@@ -37,7 +37,7 @@ export function Catalogue({
           Duration
           <select value={length} onChange={(e) => setLength(e.target.value)}>
             <option value="">Any duration</option>
-            {[1, 2, 3, 4, 5, 0].map((n) => (
+            {[1, 2, 3, 4, 5, 6, 0].map((n) => (
               <option key={n} value={n}>
                 {n === 0
                   ? "Flexible dates"

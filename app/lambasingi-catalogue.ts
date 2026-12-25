@@ -61,6 +61,23 @@ export const coastalOffers: typeof sunriseOffers = [
       "Give Vizag two full days before heading inland to Araku, Chaparai and Lambasingi. Return to the coast after a morning at Thajangi Reservoir.",
     days: [city, secondCityDay, araku, transfer, sunrise],
   },
+  {
+    name: "Vizag, Araku & Lambasingi 6D/5N",
+    price: 42000,
+    image: 3,
+    photo: "Eastern Ghats near Lambasingi",
+    stay: "2 nights in Vizag + 2 nights in Araku + 1 night in Lambasingi",
+    best: "Travellers who want two mornings in the hills without rushing the coastal museums.",
+    detail: "Explore Vizag for two days, spend two nights in Araku for Madagada sunrise and finish at Lambasingi and Thajangi Reservoir.",
+    days: [city, secondCityDay, araku, {
+      title: "Madagada sunrise and a second night in Araku",
+      stops: [
+        ["Madagada Viewpoint", "Leave before dawn and return for breakfast after the first light reaches the valley."],
+        ["Chaparai and Pine Valley", "Follow the stream at Chaparai from the bank, then pause among the pines at the viewpoint."],
+        ["Padmapuram Gardens and Chocolate Factory", "Walk through the gardens and visit the chocolate shop. Any stops you miss can fit on tomorrow’s drive before Kothapalli. Return to your Araku hotel."],
+      ],
+    }, transfer, sunrise],
+  },
 ].map((o) => ({
   ...o,
   slug: "vizag-araku-lambasingi-" + o.days.length + "-days-tour-package",

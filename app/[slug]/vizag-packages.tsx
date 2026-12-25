@@ -173,7 +173,7 @@ export function VizagPackages({
                 : hills
                   ? sunrise
                     ? lambasingi
-                      ? `Choose from six private cab tours from Vizag, starting at ₹${lambasingiOffers[0].price.toLocaleString("en-IN")} per couple. Travel through Araku in two to five days, with your last night in Lambasingi for sunrise and Thajangi Reservoir.`
+                      ? `Choose from seven private cab tours from Vizag, starting at ₹${lambasingiOffers[0].price.toLocaleString("en-IN")} per couple. Travel through Araku in two to six days, with your last night in Lambasingi for sunrise and Thajangi Reservoir.`
                       : `Travel by private cab from Vizag through Araku’s coffee hills to Lambasingi, from ₹${sunriseOffers[0].price.toLocaleString("en-IN")} per couple. Choose two to four days for Borra Caves, Chaparai and sunrise over the Eastern Ghats.`
                     : `Explore Araku Valley by private cab from Vizag, starting at ₹${arakuOnly[0].price.toLocaleString("en-IN")} per couple. Visit Borra Caves and the coffee plantations in a day or stay one or two nights for Chaparai and Padmapuram Gardens.`
                   : valley
@@ -196,6 +196,10 @@ export function VizagPackages({
         </div>
       </section>
       <VizagLinks kind={guide} />
+      {hillCollection.slug==="araku-tour-packages" && hills && <div className="desk-links" style={{justifyContent:"center",padding:"0 5%"}}>
+        <a href="/araku-honeymoon-package">Honeymoons</a><a href="/araku-couple-package">Couples</a>
+        <a href="/araku-family-package">Families</a><a href="/araku-group-tour-package">Groups</a><a href="/araku-hotels">Araku hotels</a>
+      </div>}
       <PackageGrid
         title={title}
         offers={offers}

@@ -1,3 +1,4 @@
+import { redirects } from "./travel-redirects.mjs";
 import { cp, mkdir, readFile, copyFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
@@ -25,7 +26,7 @@ for(const page of pages){
 }
 await copyFile(server+"/_not-found.html",output+"/404.html");
 await writeFile(output+"/_redirects", [
-  "/vizag-city-tour /vizag-tour-packages 301",
+  ...redirects.map(({source,destination})=>source+" "+destination+" 301"),
   ...["Vizag","Araku","Lambasingi","Maredumilli","Vanjangi"].map(n=>"/"+n+" /"+n.toLowerCase()+" 301"),
 ].join("\n")+"\n");
 await writeFile(output+"/_headers","/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n/contact.vcf\n  Content-Type: text/vcard; charset=utf-8\n  Content-Disposition: attachment; filename=Araku-Tours.vcf\n");

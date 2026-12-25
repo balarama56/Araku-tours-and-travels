@@ -2,6 +2,7 @@ import { Footer } from "./footer";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/instrument-serif/400.css";
 import "./style.css";
+import "./travel.css";
 import "./sections.css";
 import { Header } from "./ui";
 import { site } from "./data";

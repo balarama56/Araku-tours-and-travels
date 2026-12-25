@@ -40,7 +40,7 @@ const routes = {
   },
   lambasingi: {
     offers: lambasingiOffers,
-    days: "2–5 days",
+    days: "2–6 days",
     origin: "Vizag",
     next: "araku",
     link: "Vanjangi",
@@ -199,6 +199,12 @@ export function Destination({ place, slug }: Props) {
         {slug === "lambasingi" && <LambasingiSunrise />}
         {slug === "maredumilli" && <MaredumilliForest />}
         {slug === "vanjangi" && <VanjangiHills />}
+        <div className="desk-links">
+          {slug !== "vanjangi" && <a href={"/"+slug+"-hotels"}>Compare stays ↗</a>}
+          {slug === "vizag" && <a href="/cab-service-in-vizag">Cab services ↗</a>}
+          {slug === "araku" && <a href="/borra-caves-tour">Borra Caves ↗</a>}
+          <a href="/travel-desk">Travel desk ↗</a>
+        </div>
         <section id="inclusions">
           <div className="eyebrow">
             <i />

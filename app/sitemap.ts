@@ -6,6 +6,7 @@ import { arakuCollection, arakuOffers } from "./vizag-araku";
 import { hillCollection, hillOffers } from "./araku-offers";
 import { sunriseCollection, sunriseOffers } from "./lambasingi-offers";
 import { lambasingiCollection, coastalOffers } from "./lambasingi-catalogue";
+import { entries } from "./travel";
 export default function sitemap() {
   return [
     { slug: "" },
@@ -15,6 +16,7 @@ export default function sitemap() {
     { slug: "about-us" },
     { slug: "destinations" },
     { slug: "tour-packages" },
+    ...entries,
     ...places,
     ...tours,
     ...offers,

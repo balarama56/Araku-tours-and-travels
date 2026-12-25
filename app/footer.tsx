@@ -200,6 +200,11 @@ export function Footer() {
             <a href="/about-us">About Us</a>
             <a href="/gallery">Gallery</a>
             <a href="/contact-us">Contact Us</a>
+            <a href="/travel-desk">Travel desk</a>
+            <a href="/hotel-booking">Hotel bookings</a>
+            <a href="/blog">Travel blog</a>
+            <a href="/faqs">FAQs</a>
+            <a href="/testimonials">Traveller feedback</a>
           </div>
         </div>
         <div className="foot-links">

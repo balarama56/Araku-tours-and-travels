@@ -31,7 +31,7 @@ const notes = {
   ],
   lambasingi: [
     "Misty hills",
-    "2–5 days",
+    "2–6 days",
     "Sleep close to the ridge for a dawn start. After sunrise, visit a seasonal strawberry farm or linger by Thajangi Reservoir.",
   ],
   maredumilli: [

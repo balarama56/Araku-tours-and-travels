@@ -1,3 +1,5 @@
+import { entries, findEntry } from "../travel";
+import { TravelPage } from "../travel-page";
 import { vanjangiCollection, vanjangiOffers } from "../vanjangi-offers";
 import { forestCollection, forestOffers } from "../maredumilli-offers";
 import { notFound } from "next/navigation";
@@ -16,6 +18,7 @@ type Props = { params: Promise<{ slug: string }> };
 const all = [...places, ...tours];
 export function generateStaticParams() {
   return [
+    ...entries,
     ...all,
     ...offers,
     arakuCollection,
@@ -47,6 +50,11 @@ function info(slug: string) {
 }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
+  const page=findEntry(slug);
+  if(page){
+    const social={title:page.title+" | Araku Tours & Travels",description:page.intro,images:["/tour-"+page.image+".webp"]};
+    return {title:social.title,description:page.intro,alternates:{canonical:"/"+slug},openGraph:{...social,url:"/"+slug},twitter:{...social,card:"summary_large_image"}};
+  }
   if (slug === vanjangiCollection.slug) {
     const path = "/" + slug;
     const social = {
@@ -86,7 +94,7 @@ export async function generateMetadata({ params }: Props) {
         ? {
             title: `Lambasingi Tour Packages from Vizag | From ₹${sunriseOffers[0].price.toLocaleString("en-IN")}`,
             description:
-              "Compare six Lambasingi tours from Vizag for 2 to 5 days. See prices per couple, Araku stays, sunrise viewpoints, Thajangi Reservoir and optional Vizag sightseeing.",
+              "Compare seven Lambasingi tours from Vizag for 2 to 6 days. See prices per couple, Araku stays, sunrise viewpoints, Thajangi Reservoir and optional Vizag sightseeing.",
             images: ["/1.webp"],
           }
         : {
@@ -208,6 +216,8 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Detail({ params }: Props) {
   const { slug } = await params;
+  const page=findEntry(slug);
+  if(page)return <TravelPage page={page}/>;
   if (slug === vanjangiCollection.slug)
     return <VizagPackages hills sunrise vanjangi />;
   if (slug === forestCollection.slug) return <VizagPackages hills forest />;

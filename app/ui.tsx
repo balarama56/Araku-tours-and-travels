@@ -143,6 +143,7 @@ export function Header({ children }: { children: React.ReactNode }) {
           })}
           <a href="/about-us">About Us</a>
           <a href="/gallery">Gallery</a>
+          <a href="/travel-desk">Travel Desk</a>
           <a href="/contact-us">Contact Us</a>
         </nav>
         <a className="pill white" href="/#plan">

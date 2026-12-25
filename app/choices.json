@@ -1,0 +1,238 @@
+{
+  "audiences": {
+    "araku-couple-package": [
+      {
+        "name": "Araku Couple Day Trip",
+        "price": 6000
+      },
+      {
+        "name": "Araku Couple Tour: 2D/1N",
+        "price": 9000
+      },
+      {
+        "name": "Araku Lambasingi Couple Tour: 2D/1N",
+        "price": 15000
+      },
+      {
+        "name": "Araku Lambasingi Couple Tour: 3D/2N",
+        "price": 22500
+      },
+      {
+        "name": "Araku Lambasingi Couple Tour: 4D/3N",
+        "price": 26000
+      },
+      {
+        "name": "Vizag, Araku & Lambasingi Couple: 5D/4N",
+        "price": 34500
+      }
+    ],
+    "araku-family-package": [
+      {
+        "name": "Araku Family Day Trip",
+        "price": 8500
+      },
+      {
+        "name": "Araku Family Tour: 2D/1N",
+        "price": 13500
+      },
+      {
+        "name": "Araku Lambasingi Family Tour: 2D/1N",
+        "price": 19000
+      },
+      {
+        "name": "Araku Lambasingi Family Tour: 3D/2N",
+        "price": 27500
+      },
+      {
+        "name": "Vizag & Araku Family Tour: 3D/2N",
+        "price": 22000
+      },
+      {
+        "name": "Vizag, Araku & Lambasingi Family: 5D/4N",
+        "price": 39000
+      }
+    ],
+    "araku-honeymoon-package": [
+      {
+        "name": "Araku Romantic Day Trip",
+        "price": 6000
+      },
+      {
+        "name": "Araku Honeymoon: 2D/1N",
+        "price": 9000
+      },
+      {
+        "name": "Araku Lambasingi Honeymoon: 2D/1N",
+        "price": 15000
+      },
+      {
+        "name": "Araku Lambasingi Honeymoon: 3D/2N",
+        "price": 22500
+      },
+      {
+        "name": "Araku Lambasingi Honeymoon: 4D/3N",
+        "price": 26000
+      },
+      {
+        "name": "Vizag, Araku & Lambasingi Honeymoon: 5D/4N",
+        "price": 34500
+      }
+    ],
+    "araku-group-tour-package": [
+      {
+        "name": "Araku Group Day Trip",
+        "price": 18000
+      },
+      {
+        "name": "Araku Group Tour: 2D/1N",
+        "price": 32000
+      },
+      {
+        "name": "Araku Lambasingi Group Tour: 2D/1N",
+        "price": 46000
+      },
+      {
+        "name": "Araku Lambasingi Group Tour: 3D/2N",
+        "price": 66000
+      },
+      {
+        "name": "Vizag & Araku Group Tour: 3D/2N",
+        "price": 54000
+      },
+      {
+        "name": "Vizag, Araku & Lambasingi Group: 5D/4N",
+        "price": 95000
+      }
+    ]
+  },
+  "hotels": {
+    "araku-hotels": [
+      {
+        "name": "Apple Resorts",
+        "price": 2500,
+        "area": "Araku Valley"
+      },
+      {
+        "name": "Hotel Rajadhani Grand",
+        "price": 2400,
+        "area": "Araku Valley"
+      },
+      {
+        "name": "Borra Caves Lodge",
+        "price": 2900,
+        "area": "Near Borra Caves"
+      },
+      {
+        "name": "Tribal Heritage Guest House",
+        "price": 1800,
+        "area": "Araku Valley"
+      },
+      {
+        "name": "Padmapuram Garden Stay",
+        "price": 3600,
+        "area": "Padmapuram · Araku"
+      },
+      {
+        "name": "Ananthagiri Hill Camp",
+        "price": 2100,
+        "area": "Ananthagiri · Araku route"
+      }
+    ],
+    "vizag-hotels": [
+      {
+        "name": "Bayview Beach Resort",
+        "price": 2800,
+        "area": "RK Beach · Visakhapatnam"
+      },
+      {
+        "name": "MVP Grand Hotel",
+        "price": 2200,
+        "area": "MVP Colony · Vizag"
+      },
+      {
+        "name": "Yarada Hill Retreat",
+        "price": 3500,
+        "area": "Yarada · Vizag"
+      },
+      {
+        "name": "Highway Comfort Inn",
+        "price": 1600,
+        "area": "NH16 · Vizag outskirts"
+      },
+      {
+        "name": "Dolphin Bay Suites",
+        "price": 4200,
+        "area": "Beach Road · Vizag"
+      },
+      {
+        "name": "Station Transit Lodge",
+        "price": 1400,
+        "area": "Vizag railway station"
+      }
+    ],
+    "lambasingi-hotels": [
+      {
+        "name": "Lambasingi Mist Resort",
+        "price": 3400,
+        "area": "Lambasingi village"
+      },
+      {
+        "name": "Apple Orchard Cottages",
+        "price": 4100,
+        "area": "Lambasingi orchards"
+      },
+      {
+        "name": "Forest Edge Eco Stay",
+        "price": 2700,
+        "area": "Lambasingi · forest route"
+      },
+      {
+        "name": "Cool Breeze Guest Inn",
+        "price": 1500,
+        "area": "Lambasingi main road"
+      },
+      {
+        "name": "Sunrise Viewpoint Lodge",
+        "price": 2800,
+        "area": "Lambasingi viewpoints"
+      },
+      {
+        "name": "Hilltop Camp Cottages",
+        "price": 2200,
+        "area": "Upper Lambasingi"
+      }
+    ],
+    "maredumilli-hotels": [
+      {
+        "name": "Maredumilli Forest Resort",
+        "price": 3100,
+        "area": "Maredumilli town"
+      },
+      {
+        "name": "Jalatarangini Eco Lodge",
+        "price": 2900,
+        "area": "Near Jalatarangini falls"
+      },
+      {
+        "name": "River View Guest House",
+        "price": 2200,
+        "area": "Maredumilli river belt"
+      },
+      {
+        "name": "Papikonda Nature Camp",
+        "price": 1700,
+        "area": "Forest edge · Maredumilli"
+      },
+      {
+        "name": "Bamboo Hut Homestay",
+        "price": 1900,
+        "area": "Maredumilli village"
+      },
+      {
+        "name": "Green Canopy Resort",
+        "price": 3800,
+        "area": "Maredumilli forests"
+      }
+    ]
+  }
+}
