@@ -1,3 +1,4 @@
+import { Landscape } from "../landscape";
 import { vanjangiCollection, vanjangiOffers } from "../vanjangi-offers";
 import { forestCollection, forestOffers } from "../maredumilli-offers";
 import {
@@ -110,21 +111,7 @@ export function VizagItinerary({ offer: o }: { offer: VizagOffer }) {
         }}
       />
       <section className="vz-hero">
-        <picture>
-          <source
-            media="(max-width:740px)"
-            srcSet={
-              forest
-                ? "/preview-2.webp"
-                : sunrise
-                  ? "/preview-1.webp"
-                  : hills
-                    ? "/tour-0.webp"
-                    : "/hero-small.webp"
-            }
-          />
-          <img src={hero} alt="" fetchPriority="high" />
-        </picture>
+        <Landscape src={hero} />
         <div className="copy">
           <a
             className="vz-back"

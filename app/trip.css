@@ -1,7 +1,21 @@
 #plan {
-  background:
-    linear-gradient(105deg, #062d27f5, #0c3b32ba),
-    url(/tour-2.webp) center/cover;
+  position: relative;
+  isolation: isolate;
+}
+#plan .trip-backdrop,
+#plan::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+#plan::before {
+  content: "";
+  background: linear-gradient(105deg, #062d27f5, #0c3b32ba);
+  z-index: -1;
 }
 .trip-shell {
   max-width: 1370px;

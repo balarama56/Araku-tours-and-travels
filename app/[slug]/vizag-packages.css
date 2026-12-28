@@ -73,7 +73,7 @@ body:has(.vz) {
 }
 .vz-image div {
   height: 100%;
-  background-image: url(/vizag-cards.png);
+  background-image: url(/vizag-cards.webp);
   background-size: 328.086% 338.071%;
   background-position: 2.61% 16.63%;
 }

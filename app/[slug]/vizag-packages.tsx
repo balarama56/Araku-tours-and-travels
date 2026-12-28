@@ -1,3 +1,4 @@
+import { Landscape } from "../landscape";
 import { vanjangiCollection, vanjangiOffers } from "../vanjangi-offers";
 import { forestCollection, forestOffers } from "../maredumilli-offers";
 import {
@@ -124,33 +125,7 @@ export function VizagPackages({
         }}
       />
       <section className="vz-hero">
-        <picture>
-          <source
-            media="(max-width:740px)"
-            srcSet={
-              forest
-                ? "/preview-2.webp"
-                : sunrise
-                  ? "/preview-1.webp"
-                  : hills
-                    ? "/tour-0.webp"
-                    : "/hero-small.webp"
-            }
-          />
-          <img
-            src={
-              forest
-                ? "/2.webp"
-                : sunrise
-                  ? "/1.webp"
-                  : hills
-                    ? "/0.webp"
-                    : "/hero.webp"
-            }
-            alt=""
-            fetchPriority="high"
-          />
-        </picture>
+        <Landscape src={forest ? "/2.webp" : sunrise ? "/1.webp" : hills ? "/0.webp" : "/hero.webp"} />
         <div className="copy">
           <div className="eyebrow">
             <i />

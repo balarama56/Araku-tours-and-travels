@@ -6,11 +6,13 @@
   min-height: clamp(590px, 80svh, 980px);
   color: #fffaf0;
   background: #132b29 url(/hero.webp) center/cover;
+  background-image: image-set(url(/hero.avif) type("image/avif"), url(/hero.webp) type("image/webp"));
   overflow: hidden;
 }
-@media (max-width: 740px), (pointer: coarse) {
+@media (max-width: 740px) {
   #contact.sunset {
     background-image: url(/hero-small.webp);
+    background-image: image-set(url(/hero-small.avif) type("image/avif"), url(/hero-small.webp) type("image/webp"));
   }
 }
 .sunset canvas,

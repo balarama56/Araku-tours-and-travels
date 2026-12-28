@@ -1,4 +1,5 @@
 "use client";
+import { Landscape } from "./landscape";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowUpRight,
@@ -211,37 +212,29 @@ export function Journey() {
       cleanup = undefined;
       if (!motion.matches) return;
       const hero = host.querySelector("img")!;
-      const phone = matchMedia(
-        "(pointer: coarse), (max-width: 740px), (max-height: 539px)",
-      ).matches;
-      const painted = phone
-        ? hero
-            .decode()
-            .catch(() => {})
-            .then(
-              () =>
-                new Promise<void>((resolve) =>
-                  requestAnimationFrame(() => {
-                    if ("requestIdleCallback" in window)
-                      window.requestIdleCallback(() => resolve(), {
-                        timeout: 500,
-                      });
-                    else setTimeout(resolve, 0);
-                  }),
-                ),
-            )
-        : Promise.resolve();
-      painted
-        .then(async () => {
+      // Paint the responsive poster before downloading and compiling WebGL.
+      hero.decode()
+        .catch(() => {})
+        .then(() => {
           if (id !== generation) return;
+          requestAnimationFrame(() => {
+            if (id !== generation) return;
+            if ("requestIdleCallback" in window)
+              window.requestIdleCallback(start, { timeout: 600 });
+            else setTimeout(start, 0);
+          });
+        });
+      async function start() {
+        if (id !== generation) return;
+        try {
           const m = await import("./scene");
           if (id !== generation) return;
           cleanup = m.mount(host);
           host.classList.toggle("still", !cleanup);
-        })
-        .catch(() => {
+        } catch {
           if (id === generation) host.classList.add("still");
-        });
+        }
+      }
     }
     sync();
     motion.addEventListener("change", sync);
@@ -255,16 +248,7 @@ export function Journey() {
     <div ref={root} id="home">
       <div className="stage">
         <div className="journey-window">
-          <picture>
-            <source media="(max-width:740px)" srcSet="/hero-small.webp" />
-            <img
-              alt=""
-              src="/hero.webp"
-              fetchPriority="high"
-              width="1672"
-              height="941"
-            />
-          </picture>
+          <Landscape />
           <canvas aria-hidden />
         </div>
         <div className="journey-frame" aria-hidden="true">
@@ -303,7 +287,7 @@ export function Journey() {
         <div className="rail">
           {places.map((p, i) => (
             <a key={p.slug} href={"#" + p.slug}>
-              <img alt="" src={"/thumb-" + (i ? p.photo : "coast") + ".webp"} />
+              <img alt="" fetchPriority="low" src={"/thumb-" + (i ? p.photo : "coast") + ".webp"} />
               <span>
                 <small>0{i + 1}</small>
                 {p.name}

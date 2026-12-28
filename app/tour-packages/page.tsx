@@ -1,3 +1,4 @@
+import { Landscape } from "../landscape";
 import {
   ArrowUpRight,
   Clock3,
@@ -104,10 +105,7 @@ export default function AllPackages() {
         }}
       />
       <section className="vz-hero">
-        <picture>
-          <source media="(max-width:740px)" srcSet="/hero-small.webp" />
-          <img src="/hero.webp" alt="" fetchPriority="high" />
-        </picture>
+        <Landscape />
         <div className="copy">
           <div className="eyebrow">
             <i />

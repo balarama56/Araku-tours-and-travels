@@ -239,6 +239,7 @@ export function Planner() {
   }
   return (
     <section id="plan" className="block">
+      <img className="trip-backdrop" src="/tour-2.webp" alt="" loading="lazy" decoding="async" />
       <div className="trip-shell">
         <div className="trip-intro">
           <div className="eyebrow">Customized tour packages</div>

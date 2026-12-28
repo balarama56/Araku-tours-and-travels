@@ -135,7 +135,12 @@ export function mount(root: HTMLElement) {
     if (e.pointerType === "touch") return;
     pointer.set(e.clientX / innerWidth - 0.5, 0.5 - e.clientY / innerHeight);
   }
+  let lastWidth = canvas.clientWidth, lastHeight = canvas.clientHeight;
   const bounds = new ResizeObserver(() => {
+    // The first observer delivery usually repeats the initial resize below.
+    if (lastWidth === canvas.clientWidth && lastHeight === canvas.clientHeight) return;
+    lastWidth = canvas.clientWidth;
+    lastHeight = canvas.clientHeight;
     resize();
     if (mobile && !closed) {
       timeline.scrollTrigger?.refresh();
@@ -183,9 +188,13 @@ export function mount(root: HTMLElement) {
     slow = 0,
     fast = 0;
   let lastFrame = -1;
+  let lastScroll = -1;
   const render = (ms: number) => {
     const dt = ms - previous;
-    if (dt < 14) return;
+    // Keep scroll responsive, but avoid redrawing the idle mobile poster at 60 Hz.
+    const idleHero = mobile && state.p === 0 && lastScroll === window.scrollY;
+    if (dt < (idleHero ? 32 : 14)) return;
+    lastScroll = window.scrollY;
     previous = ms;
     const p = state.p;
     const frame = 1 - T.MathUtils.smoothstep(p, 0, 0.68);
@@ -195,7 +204,7 @@ export function mount(root: HTMLElement) {
       lastFrame = frame;
     }
     // Hysteresis prevents rapid resolution changes near the frame budget.
-    if (dt > 32) {
+    if (!idleHero && dt > 32) {
       slow++;
       fast = 0;
     } else if (dt < 20) {
